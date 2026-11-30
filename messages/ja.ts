@@ -537,7 +537,7 @@ const ja: Record<string, string> = {
   "meta.impressum.title": "運営者情報 · nokta",
   "meta.impressum.desc": "NRW州のデザインスタジオ nokta の運営者情報：DDG第5条に基づく事業者情報。",
   "impressum.heading": "運営者情報",
-  "impressum.basis": "DDG第5条およびMStV第18条第2項に基づく表示",
+  "impressum.basis": "DDG第5条に基づく表示",
   "impressum.country": "ドイツ",
   "impressum.contact.label": "連絡先",
   "impressum.contact.email": "メール：",
