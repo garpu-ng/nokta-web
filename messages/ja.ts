@@ -18,8 +18,8 @@ const ja: Record<string, string> = {
   "home.wall.label": "作品",
   "home.wall.aria": "すべての作品",
   "home.hero.eyebrow": "NRW州のデザインスタジオ",
-  "home.hero.title": "建築を、見えるかたちに。",
-  "home.hero.sub": "設計事務所、デベロッパー、個人のお客様、公共の発注者のための3Dビジュアライゼーション、エディトリアル、印刷。",
+  "home.hero.title": "NRW州の建築設計事務所、デベロッパー、公共の発注者のための3Dビジュアライゼーション。",
+  "home.hero.sub": "エディトリアル、組版、CAD出力も手がけます。Kaan、Mert、Mohammedのスタジオです。",
   "home.hero.ctaWork": "作品を見る",
   "home.hero.ctaContact": "問い合わせる",
   // ── Kolonnade: トップのヒーロー、導入、三つのサービス行 ─────────
@@ -46,6 +46,7 @@ const ja: Record<string, string> = {
   // 「自主プロジェクト」とだけ記され、受注作品と並んで立つ。
   "work.own": "自主プロジェクト",
   "work.back": "すべての作品",
+  "home.index.count": "{count}点",
   "work.kind.rendering": "レンダリング",
   "work.kind.cad": "CADプリント",
   "work.kind.editorial": "エディトリアル",

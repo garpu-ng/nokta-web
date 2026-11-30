@@ -23,8 +23,8 @@ const en: Record<string, string> = {
   "home.wall.label": "Work",
   "home.wall.aria": "All work",
   "home.hero.eyebrow": "Design studio from NRW",
-  "home.hero.title": "We make architecture visible.",
-  "home.hero.sub": "3D visualisation, editorial and print for architecture practices, developers, private clients and public bodies.",
+  "home.hero.title": "3D visualisations for architecture firms, developers and public clients in NRW.",
+  "home.hero.sub": "Also editorial design, typesetting and CAD prints. A studio of Kaan, Mert and Mohammed.",
   "home.hero.ctaWork": "See the work",
   "home.hero.ctaContact": "Send an enquiry",
   // ── Kolonnade: homepage hero, intro, the three service rows ───────
@@ -51,6 +51,7 @@ const en: Record<string, string> = {
   // annotated "Self-initiated" and stands beside the commissions, unexplained.
   "work.own": "Self-initiated",
   "work.back": "All work",
+  "home.index.count": "{count} works",
   "work.kind.rendering": "Rendering",
   "work.kind.cad": "CAD print",
   "work.kind.editorial": "Editorial",

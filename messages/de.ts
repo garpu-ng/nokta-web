@@ -26,8 +26,8 @@ const de: Record<string, string> = {
   "home.wall.label": "Arbeiten",
   "home.wall.aria": "Alle Arbeiten",
   "home.hero.eyebrow": "Designstudio aus NRW",
-  "home.hero.title": "Wir machen Architektur sichtbar.",
-  "home.hero.sub": "3D-Visualisierung, Editorial und Druck für Architekturbüros, Bauträger, private Bauherren und öffentliche Auftraggeber.",
+  "home.hero.title": "3D-Visualisierungen für Architekturbüros, Bauträger und öffentliche Auftraggeber in NRW.",
+  "home.hero.sub": "Außerdem Editorial, Satz und CAD-Druck. Studio von Kaan, Mert und Mohammed.",
   "home.hero.ctaWork": "Arbeiten ansehen",
   "home.hero.ctaContact": "Projekt anfragen",
   // ── Kolonnade: homepage hero, intro, the three service rows ───────
@@ -56,6 +56,7 @@ const de: Record<string, string> = {
   // annotated "Eigenprojekt" and stands beside the commissions, unexplained.
   "work.own": "Eigenprojekt",
   "work.back": "Alle Arbeiten",
+  "home.index.count": "{count} Arbeiten",
   "work.kind.rendering": "Rendering",
   "work.kind.cad": "CAD-Druck",
   "work.kind.editorial": "Editorial",

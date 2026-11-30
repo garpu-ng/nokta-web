@@ -16,7 +16,7 @@ Eine Zeile, 64 px hoch, Hintergrund Papier, unten eine Haarlinie.
 ## 1. Erster Bildschirm
 
 Desktop 1440: zwei Felder im 12er-Raster.
-- **Spalten 1 bis 5, unten bündig mit dem Bild:**
+- **Spalten 1 bis 5, auf zwei Linien mit dem Bild:** Die Überschrift beginnt an der Oberkante des Bildes, der Knopf endet an seiner Unterkante.
   - Ein Satz als Überschrift, 44 px, Gewicht 500: „3D-Visualisierungen für Architekturbüros, Bauträger und öffentliche Auftraggeber in NRW.“
   - Darunter in 20 px: „Außerdem Editorial, Satz und CAD-Druck. Studio von Kaan, Mert und Mohammed.“
   - Darunter ein einziger Knopf „Projekt anfragen“, schwarz mit heller Schrift, 48 px hoch, eckig. Er führt auf `/kontakt`.
@@ -29,8 +29,8 @@ Weg fällt: Halbton-Animation, „Arbeiten ansehen“, die drei Zielgruppen-Link
 
 ## 2. Arbeiten
 
-Kein Registerband. Eine Haarlinie und links die Kennzeichnung „Arbeiten“ in 13 px reichen als Abschnittsbeginn.
-- Drei Arbeiten untereinander, jede so groß, wie ihr Format im Raster erlaubt: Beat Building, Abschlussbericht KI-Kommission, Sanktgores Residence. Querformate über 12 Spalten, Hochformate über 7 Spalten, daneben in Spalte 9 bis 12 die Unterschrift.
+Kein Registerband. Jeder Abschnitt beginnt mit einer Registerzeile: Haarlinie, links der Name in 13 px, rechts eine Tatsache, wo es eine gibt (beim Index die Anzahl der Arbeiten aus `lib/works.ts`).
+- Drei Arbeiten untereinander, jede so groß, wie ihr Format im Raster erlaubt: Beat Building, Abschlussbericht KI-Kommission, Sanktgores Residence. Breite nach Format: Querformat 9 Spalten, quadratisch 6, Hochformat 5. Die Unterschrift beginnt zwei Spalten nach dem Bild und steht an seinem Fuß.
 - Unterschrift je Arbeit: Titel in 20 px, darunter die Zeile Art · Jahr · Auftraggeber oder Eigenprojekt, darunter der vorhandene Beschreibungssatz, falls es einen gibt.
 - Danach eine **Index-Liste aller Arbeiten** aus `lib/works.ts`: eine Zeile pro Arbeit mit Nummer, Titel, Art, Jahr, Auftraggeber oder Eigenprojekt. Haarlinie zwischen den Zeilen, Zeilenhöhe 48 px. Die ganze Zeile ist der Link zur Detailseite. Keine Vorschaubilder beim Überfahren.
 - Mobil: Bilder volle Breite, Unterschrift darunter. Die Liste zeigt Nummer und Titel in der ersten Zeile, die Fakten in der zweiten.
@@ -38,7 +38,7 @@ Kein Registerband. Eine Haarlinie und links die Kennzeichnung „Arbeiten“ in 
 ## 3. Leistungen
 
 Drei Zeilen, getrennt durch Haarlinien, ohne Farbflächen und ohne Zeichen.
-- Je Zeile: Titel links (Spalten 1 bis 4), ein Satz Mitte (Spalten 5 bis 10), Link rechts.
+- Je Zeile: Buchstabe a, b, c in Spalte 1 (auf der Achse der Index-Nummern), Titel ab Spalte 2, ein Satz ab Spalte 7. Die ganze Zeile ist der Link, kein Pfeil.
 - 3D-Visualisierung führt auf `/3d-visualisierung`, Editorial und Satz auf `/fuer-institutionen`, CAD und Druck auf `/kontakt?kind=cad`. Gleiche Ziele wie heute.
 - Unter den drei Zeilen eine Textzeile mit den Zielseiten: „Seiten für Bauträger, Architekturbüros und Institutionen.“ Jede Gruppe als Link. Das ist ihr neuer Platz statt im Hero.
 

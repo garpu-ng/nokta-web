@@ -18,8 +18,8 @@ const tr: Record<string, string> = {
   "home.wall.label": "işler",
   "home.wall.aria": "Tüm işler",
   "home.hero.eyebrow": "NRW’den tasarım stüdyosu",
-  "home.hero.title": "Mimariyi görünür kılıyoruz.",
-  "home.hero.sub": "Mimarlık ofisleri, proje geliştiriciler, bireysel müşteriler ve kamu işverenleri için 3B görselleştirme, editoryal ve baskı.",
+  "home.hero.title": "NRW’deki mimarlık ofisleri, proje geliştiriciler ve kamu kurumları için 3B görselleştirme.",
+  "home.hero.sub": "Ayrıca editoryal tasarım, dizgi ve CAD baskı. Kaan, Mert ve Mohammed’in stüdyosu.",
   "home.hero.ctaWork": "İşleri görün",
   "home.hero.ctaContact": "Proje talebi gönderin",
   // ── Kolonnade: ana sayfa hero, giriş, üç hizmet satırı ────────────
@@ -46,6 +46,7 @@ const tr: Record<string, string> = {
   // "Kendi projemiz" diye künyelenir ve siparişlerin yanında öylece durur.
   "work.own": "Kendi projemiz",
   "work.back": "Tüm işler",
+  "home.index.count": "{count} iş",
   "work.kind.rendering": "Render",
   "work.kind.cad": "CAD baskı",
   "work.kind.editorial": "Editoryal",
