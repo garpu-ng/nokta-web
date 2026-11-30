@@ -12,8 +12,7 @@
    text-size-adjust guard.
 
    Also holds the cross-cutting utilities used across pages (.nk-caption,
-   .nk-chip, .nk-sr-only, .nk-grain) and the per-navigation content fade
-   (.nk-page-fade).
+   .nk-chip, .nk-sr-only) and the page box (.nk-page-fade).
    ══════════════════════════════════════════════════════════════════ */
 
 /* Document reset — border-box everywhere. The whole site is laid out for it;
@@ -46,7 +45,7 @@ body {
      .nk-chip, .nk-404__digit) simply win on specificity. Since Space Mono was
      retired, inheriting this IS the annotation voice — no rule has to name a
      face to get it. */
-  font-family: var(--wa-font);
+  font-family: var(--font);
   /* 16px with a unitless leading: running copy is never set under 16px, and a
      unitless line-height follows whatever size an element sets for itself
      (the old fixed 20px crushed any display type that forgot its own
@@ -86,13 +85,13 @@ textarea {
 /* One focus ring for the whole site, held two pixels off the element. It
    takes the colour of the TYPE of the ground it stands on, via --nk-focus:
    paper on ink (13.3:1) and on the red fields (4.43:1), ink on the paper
-   surfaces (13.3:1), which set --nk-focus: var(--ink) themselves (the
+   surfaces (13.3:1), which set --nk-focus: var(--ground) themselves (the
    Leistungen register, the case study, the art plate, the sticky card). The
    red it used to be was exactly 3.00:1 on ink and vanished on a red field.
    Set on :focus-visible only, so a mouse click never draws it — but every
    keyboard tab does, on links, buttons, chips and fields without exception. */
 :root {
-  --nk-focus: var(--paper);
+  --nk-focus: var(--text);
 }
 :focus-visible {
   outline: 2px solid var(--nk-focus);
@@ -105,13 +104,13 @@ textarea {
    language row before reaching the page. Nothing else on the site moves. */
 .nk-skip {
   position: absolute;
-  left: var(--nk-gutter);
+  left: var(--gutter);
   top: 0;
   z-index: 50;
   transform: translateY(-120%);
   padding: 12px 18px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--text);
+  color: var(--ground);
   font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -122,7 +121,7 @@ textarea {
    would be paper on paper against the masthead's own edge. */
 .nk-skip:focus-visible {
   transform: translateY(0);
-  outline-color: var(--ink);
+  outline-color: var(--ground);
   outline-offset: -4px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -270,114 +269,19 @@ textarea {
   border: 0;
 }
 
-/* ── Xerox-grain overlay ─────────────────────────────────────────────
-   Adds print texture to poster surfaces (moodbook: photocopy grain).
-   Pure CSS overlay — an SVG feTurbulence noise tile as a data URI,
-   so no network request and no JS. Apply to positioned containers. */
-.nk-grain {
-  position: relative;
-}
-.nk-grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 240px 240px;
-}
 
-/* Incoming-page fade (app/template.tsx remounts this per navigation).
-   Positioned above the flood overlay so content is never painted over. The
-   next sheet is set down rather than dissolved in: an 8px rise, quick enough
-   that it reads as the page arriving and never as a wait. Opacity stays 1
-   the whole way. A fade from 0 kept the first heading invisible, so it did
-   not count as painted.
-
-   `backwards`, NOT `both`: a forwards fill would leave transform:translateY(0)
-   applied for the life of the page, and any transform makes this box the
-   containing block for `position: fixed` descendants — which would quietly
-   unstick the work pages' floating title card. Backwards holds the pre-state
-   through the delay and then hands the element back to its own styles. */
+/* The page box (app/template.tsx). At least a full viewport tall, so the
+   footer always sits below the fold on load. No entrance animation. */
 .nk-page-fade {
   position: relative;
   z-index: 1;
   flex: 1 0 auto;
-  /* Page content is at least a full viewport tall, so the footer always sits
-     below the fold on load (you scroll to reach it) on any screen size. */
   min-height: 100svh;
-  animation: nk-fade-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-@keyframes nk-fade-in {
-  from {
-    transform: translateY(8px);
-  }
-  to {
-    transform: translateY(0);
-  }
 }
 
-/* When the press roller is passing (components/print/PressRoller.tsx mounts a
-   .nk-roller for the life of a navigated-to page), the incoming sheet does not
-   rise: the roller is what reveals it, and a rise underneath would be a second
-   entrance fighting the first. Only the opacity remains, and only long enough
-   that the paint doesn't read as a snap. Declared with :has() rather than a
-   class set from JS so it is already true at the new page's first paint —
-   nothing is toggled after the fact, so nothing can restart an animation. */
-body:has(.nk-roller) .nk-page-fade {
-  animation: nk-fade-flat 0.26s linear backwards;
-}
-@keyframes nk-fade-flat {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* /arbeiten opens on a rendering. The sheet fade starts at opacity 0, and an
-   image that is invisible does not count as painted, so this one page is
-   already there. Every other page keeps the entrance. */
-body:has(.nk-flat) .nk-page-fade,
-body:has(.nk-roller):has(.nk-flat) .nk-page-fade {
-  animation: none;
-}
-
-/* Reduced motion: no smooth-scroll, and the page simply is — no transition
-   between one sheet and the next. */
+/* Reduced motion: no smooth scrolling either. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .nk-page-fade,
-  body:has(.nk-roller) .nk-page-fade {
-    animation: none;
-  }
-}
-
-/* ── Motion switched off ─────────────────────────────────────────────
-   The header's switch (components/MotionToggle, lib/motion.ts) sets
-   data-motion="off" on <html>; the canvases and the looping clips stop in
-   their own code, and this stops everything CSS animates (WCAG 2.2.2).
-
-   Not `animation-play-state: paused`. That would freeze every one-shot
-   entrance on its first keyframe, which for the page fade and the project
-   titles is opacity 0: the page would vanish. Every animation is instead
-   run to its end in a millisecond, once, so each piece lands on the state it
-   was drawn to rest in: an entrance is simply there, the marks on the doors
-   stand finished (the same state the reduced-motion rules give them), the
-   moiré rules hold still, a hover sweep never shows. Switched back on, the
-   overrides lift and the loops pick up again on their own timeline. */
-html[data-motion="off"] {
-  scroll-behavior: auto;
-}
-html[data-motion="off"] *,
-html[data-motion="off"] *::before,
-html[data-motion="off"] *::after {
-  animation-duration: 1ms !important;
-  animation-delay: 0s !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0s !important;
-  transition-delay: 0s !important;
 }

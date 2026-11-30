@@ -1,21 +1,20 @@
-/* Featured case study — a cream press sheet carrying a horizontal proof-sheet
-   strip and the prepress facts. The report's own cyan wayfinding accent is
-   scoped here as a project-local colour. */
+/* Featured case study: a horizontal proof-sheet strip and the prepress
+   facts, on the page's own ground. */
 .case {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--paper);
-  padding: clamp(3rem, 9svh, 6rem) clamp(20px, 5vw, 48px);
-  /* Was #0e97b7 = 2.61:1 on paper, under AA for the 13px kicker and folios
-     it sets. Same hue, darkened to 4.71:1. */
-  --case-cyan: #0a6a83;
+  background: var(--ground);
+  padding: var(--sp-5) var(--gutter) 0;
+  /* The report's cyan used to mark these lines: a second accent on the
+     site's own type, which docs/style.md rules out. The report keeps its
+     cyan on its own pages (the images); the site's lines are muted. */
+  --case-cyan: var(--muted);
   /* Paper surface: focus rings are ink (base.css). */
-  --nk-focus: var(--ink);
+  --nk-focus: var(--text);
 }
 .inner {
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: none;
 }
 
 .head {
@@ -28,27 +27,27 @@
 }
 .label {
   margin: 0;
-  color: var(--ink);
-  font-family: var(--display-font);
+  color: var(--text);
+  font-family: var(--font);
   font-size: clamp(2.2rem, 6vw, 4rem);
-  font-weight: 900;
+  font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.01em;
 }
 .labelDot { color: var(--accent); }
 .title {
   margin: 1rem 0 0;
-  color: var(--ink);
-  font-family: var(--display-font);
+  color: var(--text);
+  font-family: var(--font);
   font-size: clamp(1.1rem, 2.4vw, 1.6rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.15;
   opacity: 0.85;
 }
 .lead {
   max-width: 52ch;
   margin: 1rem 0 0;
-  color: var(--ink);
+  color: var(--text);
   font-size: clamp(1rem, 1.9vw, 1.25rem);
   line-height: 1.55;
   opacity: 0.82;
@@ -67,7 +66,7 @@
   -webkit-overflow-scrolling: touch;
 }
 .strip:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--text);
   outline-offset: 4px;
 }
 .proof {
@@ -80,9 +79,9 @@
 }
 .frame {
   display: block;
-  background: var(--paper);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 22%, transparent);
-  outline: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: var(--ground);
+  border-bottom: 1px solid var(--hair);
+  outline: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
 }
 .art {
   display: block;
@@ -94,7 +93,7 @@
   align-items: baseline;
   gap: 0.6rem;
   margin: 0.85rem 0 0;
-  color: var(--ink);
+  color: var(--text);
   opacity: 0.75;
   line-height: 1.4;
 }
@@ -111,7 +110,7 @@
   gap: clamp(1.5rem, 5vw, 3.5rem);
   margin: clamp(2.5rem, 7svh, 4rem) 0 0;
   padding: clamp(1.5rem, 4svh, 2.5rem) 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
 }
 
 .facts {
@@ -122,11 +121,11 @@
   grid-template-columns: 8rem minmax(0, 1fr);
   gap: 0.75rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
 }
 .factLabel {
   margin: 0;
-  color: var(--ink);
+  color: var(--text);
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -136,7 +135,7 @@
 }
 .factValue {
   margin: 0;
-  color: var(--ink);
+  color: var(--text);
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -156,8 +155,8 @@
   font-size: 13px;
   letter-spacing: 0.03em;
   text-decoration: none;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ground);
+  background: var(--text);
   padding: 0.8rem 1.1rem;
   transition: background 0.2s ease;
 }
@@ -165,7 +164,7 @@
    4.85:1. */
 .site:hover,
 .site:focus-visible {
-  background: var(--accent-on-paper);
+  background: var(--accent);
 }
 /* The ring stays ink, and the button turns red under it: ink on the paper
    section around it, not on the button's own fill. */
@@ -175,7 +174,7 @@
    take .nk-caption's lowercase. */
 .hint {
   max-width: 34ch;
-  color: var(--ink);
+  color: var(--text);
   font-size: 14px;
   letter-spacing: 0.01em;
   line-height: 1.5;
@@ -185,7 +184,7 @@
 .narrative p {
   max-width: 60ch;
   margin: 0 0 1rem;
-  color: var(--ink);
+  color: var(--text);
   font-size: clamp(0.98rem, 1.7vw, 1.12rem);
   line-height: 1.65;
   opacity: 0.85;

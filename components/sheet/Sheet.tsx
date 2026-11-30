@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getMediaSize } from "@/lib/mediaSizes";
@@ -12,6 +12,8 @@ import styles from "./Sheet.module.css";
    Section    a part of the page, opened by a register line
    Rows       a list of lines: mark, title, text, split by hairlines
    WorkStrip  works side by side, each as wide as its proportion asks
+   WorkPlates works one under another at size, caption beside each
+   WorkIndex  every work as one line: number, title, kind, year, client
    Closing    the inquiry at the foot of a page
 
    No cards, no fields of colour, no shadows, no radius. */
@@ -39,6 +41,33 @@ export function PageHead({
           {action.label}
         </Link>
       ) : null}
+    </header>
+  );
+}
+
+/* ── DetailHead: the head of one work or one print ─────────────────── */
+
+export function DetailHead({
+  back,
+  counter,
+  title,
+  anno,
+}: {
+  back: { href: string; label: string };
+  counter?: string;
+  title: string;
+  anno: string;
+}) {
+  return (
+    <header className={styles.detail}>
+      <div className={styles.detailRegister}>
+        <Link href={back.href} className={styles.back}>
+          ← {back.label}
+        </Link>
+        {counter ? <span className={styles.fact}>{counter}</span> : null}
+      </div>
+      <h1 className={styles.detailTitle}>{title}</h1>
+      <p className={styles.detailAnno}>{anno}</p>
     </header>
   );
 }
@@ -84,6 +113,8 @@ export type Row = {
   mark?: string;
   title: string;
   text?: string;
+  /** a small line of evidence under the text */
+  note?: string;
 };
 
 export function Rows({ rows, ordered }: { rows: Row[]; ordered?: boolean }) {
@@ -100,7 +131,10 @@ export function Rows({ rows, ordered }: { rows: Row[]; ordered?: boolean }) {
           {row.text ? (
             <>
               <h3 className={styles.rowTitle}>{row.title}</h3>
-              <p className={styles.rowText}>{row.text}</p>
+              <div className={styles.rowText}>
+                <p>{row.text}</p>
+                {row.note ? <p className={styles.rowNote}>{row.note}</p> : null}
+              </div>
             </>
           ) : (
             <span className={styles.rowTitle}>{row.title}</span>
@@ -196,6 +230,92 @@ export function Feature({ work }: { work: StripWork }) {
         {work.text ? <p className={styles.featureText}>{work.text}</p> : null}
       </div>
     </article>
+  );
+}
+
+/* ── WorkPlates and WorkIndex ──────────────────────────────────────── */
+
+export type ListedWork = {
+  href: string;
+  title: string;
+  src: string;
+  alt: string;
+  /** the annotation's parts, already translated */
+  kind: string;
+  year: string;
+  client?: string;
+  text?: string;
+};
+
+function metaLine(w: ListedWork): string {
+  return [w.kind, w.year, w.client].filter(Boolean).join(" · ");
+}
+
+/** How many of the 12 columns an image takes, by its proportion:
+    landscape 9, square 6, portrait 5. */
+function span(src: string): number {
+  const { width, height } = getMediaSize(src);
+  const r = width / height;
+  if (r >= 1.3) return 9;
+  if (r >= 0.9) return 6;
+  return 5;
+}
+
+/** Works at size, one under another. Each image takes the columns its
+    proportion asks for and never grows taller than the screen; the caption
+    starts two columns after it, at its foot. */
+export function WorkPlates({ works }: { works: ListedWork[] }) {
+  return (
+    <div className={styles.plates}>
+      {works.map((work) => {
+        const { width, height } = getMediaSize(work.src);
+        const cols = span(work.src);
+        return (
+          <article
+            key={work.href}
+            className={styles.plate}
+            style={{ "--span": cols, "--ratio": width / height } as CSSProperties}
+          >
+            <Link href={work.href} className={styles.plateImage}>
+              <Image
+                src={work.src}
+                alt={work.alt}
+                width={width}
+                height={height}
+                sizes={`(max-width: 899px) calc(100vw - 32px), ${Math.round((cols / 12) * 100)}vw`}
+                className={styles.image}
+              />
+            </Link>
+            <div className={styles.plateCaption}>
+              <h3 className={styles.featureTitle}>
+                <Link href={work.href}>{work.title}</Link>
+              </h3>
+              <p className={styles.stripMeta}>{metaLine(work)}</p>
+              {work.text ? <p className={styles.featureText}>{work.text}</p> : null}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Every work as one line of an index; the whole line is the link. */
+export function WorkIndex({ works, labelledBy }: { works: ListedWork[]; labelledBy: string }) {
+  return (
+    <ol className={styles.index} aria-labelledby={labelledBy}>
+      {works.map((work, i) => (
+        <li key={work.href}>
+          <Link href={work.href} className={styles.indexRow}>
+            <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
+            <span className={styles.indexTitle}>{work.title}</span>
+            <span className={styles.indexKind}>{work.kind}</span>
+            <span className={styles.indexYear}>{work.year}</span>
+            <span className={styles.indexClient}>{work.client ?? ""}</span>
+          </Link>
+        </li>
+      ))}
+    </ol>
   );
 }
 

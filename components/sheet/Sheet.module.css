@@ -80,6 +80,45 @@
   margin-top: var(--sp-4);
 }
 
+/* ── DetailHead ─────────────────────────────────────────────────────── */
+
+.detail {
+  padding: var(--sp-3) var(--gutter) 0;
+}
+.detailRegister {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--hair);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-1);
+  color: var(--text);
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.detailTitle {
+  max-width: 20em;
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-5);
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.detailAnno {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-2);
+  line-height: 24px;
+  color: var(--muted);
+}
+
 /* ── Section ────────────────────────────────────────────────────────── */
 
 .section {
@@ -163,6 +202,15 @@
   font-size: var(--fs-2);
   line-height: 24px;
   text-wrap: pretty;
+}
+.rowText p {
+  margin: 0;
+}
+.rowText .rowNote {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-1);
+  line-height: 20px;
+  color: var(--muted);
 }
 
 .note {
@@ -269,6 +317,79 @@
   line-height: 24px;
 }
 
+/* ── WorkPlates ─────────────────────────────────────────────────────── */
+
+.plates {
+  display: grid;
+  row-gap: var(--sp-5);
+}
+.plate {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: end;
+}
+/* --span columns, but never taller than the screen leaves room for:
+   the width is capped at the height that fits, times the image's ratio. */
+.plateImage {
+  grid-column: 1 / span var(--span);
+  display: block;
+  max-width: calc((100svh - 160px) * var(--ratio));
+}
+.plateCaption {
+  grid-column: calc(var(--span) + 2) / -1;
+  max-width: 28em;
+}
+
+/* ── WorkIndex ──────────────────────────────────────────────────────── */
+
+.register + .index {
+  margin-top: calc(-1 * var(--sp-4));
+}
+.index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indexRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--hair);
+  font-size: var(--fs-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.indexRow:hover .indexTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.num {
+  grid-column: 1;
+  font-size: var(--fs-1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.indexTitle {
+  grid-column: 2 / span 5;
+}
+.indexKind {
+  grid-column: 7 / span 2;
+  color: var(--muted);
+}
+.indexYear {
+  grid-column: 9;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.indexClient {
+  grid-column: 10 / -1;
+  color: var(--muted);
+}
+
 /* ── Closing ────────────────────────────────────────────────────────── */
 
 .closing {
@@ -309,7 +430,8 @@
   .body {
     grid-column: 1 / -1;
   }
-  .title {
+  .title,
+  .detailTitle {
     font-size: var(--fs-4);
     line-height: 40px;
   }
@@ -370,8 +492,41 @@
     flex: none;
   }
 
-  .feature {
+  .feature,
+  .plate {
     display: block;
+  }
+  .plateImage {
+    max-width: none;
+  }
+  .plateCaption {
+    padding-top: var(--sp-2);
+  }
+
+  .indexRow {
+    grid-template-columns: 32px 1fr auto;
+    grid-template-areas:
+      "num title year"
+      ". kind client";
+    padding: var(--sp-1) 0;
+  }
+  .indexRow .num {
+    grid-area: num;
+  }
+  .indexTitle {
+    grid-area: title;
+  }
+  .indexYear {
+    grid-area: year;
+  }
+  .indexKind {
+    grid-area: kind;
+    font-size: var(--fs-1);
+  }
+  .indexClient {
+    grid-area: client;
+    justify-self: end;
+    font-size: var(--fs-1);
   }
   .featureCaption {
     padding-top: var(--sp-2);

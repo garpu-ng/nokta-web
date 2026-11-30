@@ -54,28 +54,6 @@
   --radius-focus: 2px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --dur: 200ms;
-
-  /* ── Transition aliases. Remove in step 5 of the redesign. ──────────
-     The pages not yet rebuilt were written for the old dark sheet and
-     name colours by what they painted there: --ink was the page, --paper
-     was the type. Pointing the old names at the new ROLES turns every one
-     of those pages over in one move, consistently, so nothing goes
-     paper-on-paper while it waits for its own rebuild. The few sections
-     that were a paper FIELD on the dark sheet come out dark on the light
-     one, which is why the two type reds swap: each one still lands on the
-     ground it was measured for. */
-  --ink: var(--ground);
-  --paper: var(--text);
-  --accent-on-ink: var(--accent);
-  --accent-on-paper: #d16161; /* 4.64:1 on --text, for the inverted fields */
-  --nk-hair: var(--hair);
-  --nk-control: var(--control);
-  --nk-media: var(--media);
-  --nk-frame: var(--frame);
-  --nk-gutter: var(--gutter);
-  --wa-font: var(--font);
-  --headline-font: var(--font);
-  --display-font: var(--font);
 }
 
 @media (max-width: 1199px) {

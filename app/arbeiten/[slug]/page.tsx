@@ -4,12 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import ProjectHeader from "@/components/ProjectHeader";
-import Reveal from "@/components/Reveal";
+import { Closing, DetailHead } from "@/components/sheet/Sheet";
 import ArtPlate from "@/components/nokta/ArtPlate";
 import CaseStudy from "@/components/nokta/CaseStudy";
 import FilmPlate from "@/components/nokta/FilmPlate";
-import WorkAnno, { workAnnotation } from "@/components/work/WorkAnno";
+import { annotationLine, workAnnotation } from "@/components/work/WorkAnno";
 import { displayTitle } from "@/lib/alt";
 import { getLocale, getT, type Translate } from "@/lib/i18n";
 import { creativeWorkJsonLd } from "@/lib/jsonld";
@@ -144,9 +143,8 @@ function imageStack(
       {project.images.map((src, i) => {
         const { width, height } = getMediaSize(src);
         return (
-          <Reveal
+          <div
             key={src}
-            variant="wipe"
             className="wa-image-window"
             /* The shot's own proportion, in the form CSS spends it — the same
                `w / h` the home page hands its plates. It is what lets
@@ -175,7 +173,7 @@ function imageStack(
                   : "wa-project-img"
               }
             />
-          </Reveal>
+          </div>
         );
       })}
     </div>
@@ -421,19 +419,16 @@ function inquiryKind(work: Work): "visualisierung" | "editorial" | "druck" | "ca
   }
 }
 
-/** Quiet inquiry close, for every kind of work. */
+/** The inquiry at the foot of every work, with the matching kind. */
 function workCta(work: Work, t: Translate) {
   const kind = inquiryKind(work);
   return (
-    <section className={styles.cta} aria-labelledby="work-cta-title">
-      <h2 id="work-cta-title" className={styles.ctaTitle}>
-        {t("work.cta.title")}
-      </h2>
-      <p className={styles.ctaBody}>{t(`work.cta.body.${kind}`)}</p>
-      <Link href={`/kontakt?kind=${kind}`} className={styles.ctaBtn}>
-        {t("work.cta.button")}
-      </Link>
-    </section>
+    <Closing
+      id="work-cta-title"
+      title={t("work.cta.title")}
+      note={t(`work.cta.body.${kind}`)}
+      action={{ href: `/kontakt?kind=${kind}`, label: t("work.cta.button") }}
+    />
   );
 }
 
@@ -452,6 +447,8 @@ export default async function WorkPage({ params }: Props) {
   const locale = await getLocale();
   const name = displayTitle(work, t);
   const { prev, next } = prevNext(work.slug);
+  const position = WORKS.findIndex((w) => w.slug === work.slug) + 1;
+  const counter = `${String(position).padStart(2, "0")} / ${String(WORKS.length).padStart(2, "0")}`;
 
   return (
     <main>
@@ -464,44 +461,44 @@ export default async function WorkPage({ params }: Props) {
           inLanguage: locale,
         })}
       />
-      <ProjectHeader
+      {/* The head: the way back and the work's place in the index on one
+          register line, then the title and the same annotation the index
+          and the plates carry. */}
+      <DetailHead
+        back={{ href: "/arbeiten", label: t("work.back") }}
+        counter={counter}
         title={name}
-        anno={<WorkAnno anno={workAnnotation(work, t)} />}
-        // The label promises the wall ("Alle Arbeiten"), so the link keeps
-        // that promise: since Kolonnade the wall hangs at /arbeiten, not on
-        // the homepage this pointed at when the route was cut.
-        backHref="/arbeiten"
-        backLabel={t("work.back")}
+        anno={annotationLine(workAnnotation(work, t))}
       />
 
       {workBody(work, t)}
 
-      {workCta(work, t)}
-
-      {/* The neighbours are plates of their own: a caption kicker over a title set
-          at reading-across-the-room scale. The caption says the direction. */}
-      <nav className={styles.nav}>
+      {/* The way on: the previous and the next work in the index, one
+          register line, each side the whole target. */}
+      <nav className={styles.nav} aria-label={t("work.back")}>
         {prev ? (
-          <Link href={`/arbeiten/${prev.slug}`} className={styles.navLink}>
-            <span className="nk-caption">{t("work.prev")}</span>
-            <span className={styles.navTitle}>
-              <span className={styles.navName}>{displayTitle(prev, t)}</span>
-            </span>
+          <Link href={`/arbeiten/${prev.slug}`} className={styles.navLink} rel="prev">
+            <span className={styles.navLabel}>← {t("work.prev")}</span>
+            <span className={styles.navName}>{displayTitle(prev, t)}</span>
           </Link>
         ) : (
           <span />
         )}
         {next ? (
-          <Link href={`/arbeiten/${next.slug}`} className={`${styles.navLink} ${styles.navNext}`}>
-            <span className="nk-caption">{t("work.next")}</span>
-            <span className={styles.navTitle}>
-              <span className={styles.navName}>{displayTitle(next, t)}</span>
-            </span>
+          <Link
+            href={`/arbeiten/${next.slug}`}
+            className={`${styles.navLink} ${styles.navNext}`}
+            rel="next"
+          >
+            <span className={styles.navLabel}>{t("work.next")} →</span>
+            <span className={styles.navName}>{displayTitle(next, t)}</span>
           </Link>
         ) : (
           <span />
         )}
       </nav>
+
+      {workCta(work, t)}
     </main>
   );
 }

@@ -2,8 +2,21 @@
    docs/style.md: one face, 12 columns, 8px steps, hairlines, no radius,
    no shadow, no motion. */
 
-.page {
+/* No gutter on <main>: the shared blocks (components/sheet) carry their
+   own, so each of this page's own blocks carries it too. */
+.hero,
+.section {
   padding-inline: var(--gutter);
+}
+.contact {
+  margin-inline: var(--gutter);
+}
+
+.num {
+  grid-column: 1;
+  font-size: var(--fs-1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Shared ─────────────────────────────────────────────────────────── */
@@ -140,105 +153,6 @@
   color: var(--text);
 }
 
-/* ── 2 · Works ──────────────────────────────────────────────────────── */
-
-.works {
-  display: grid;
-  row-gap: var(--sp-5);
-}
-
-/* Each work on the 12-column grid: the image takes --span columns from the
-   left edge, the caption starts two columns after it and sits at its foot. */
-.work {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: end;
-}
-.workImage {
-  grid-column: 1 / span var(--span);
-}
-.workCaption {
-  grid-column: calc(var(--span) + 2) / -1;
-  max-width: 28em;
-}
-
-.workTitle {
-  margin: 0;
-  font-size: var(--fs-3);
-  font-weight: 500;
-  line-height: 32px;
-}
-.workTitle a {
-  color: inherit;
-  text-decoration: none;
-}
-.workTitle a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.meta {
-  margin: 0;
-}
-.workText {
-  margin: var(--sp-2) 0 0;
-  font-size: var(--fs-2);
-  line-height: 24px;
-}
-
-/* The index: one row per work, the whole row the link. Columns on the
-   12-column grid: number 1, title 2 to 6, kind 7 to 8, year 9, client
-   10 to 12. Its register line is the list's top rule. */
-.indexHead {
-  margin-top: var(--sp-5);
-  margin-bottom: 0;
-}
-.index {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid var(--hair);
-  font-size: var(--fs-2);
-  color: var(--text);
-  text-decoration: none;
-}
-.row:hover .rowTitle {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.num {
-  grid-column: 1;
-  font-size: var(--fs-1);
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.rowTitle {
-  grid-column: 2 / span 5;
-}
-.rowKind {
-  grid-column: 7 / span 2;
-  color: var(--muted);
-}
-.rowYear {
-  grid-column: 9;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.rowClient {
-  grid-column: 10 / -1;
-  color: var(--muted);
-}
-
 /* ── 3 · Services ───────────────────────────────────────────────────── */
 
 .services {
@@ -359,7 +273,6 @@
 /* ── Phone ──────────────────────────────────────────────────────────── */
 @media (max-width: 899px) {
   .hero,
-  .work,
   .contact {
     display: block;
   }
@@ -388,37 +301,6 @@
   .section,
   .contact {
     margin-top: var(--sp-5);
-  }
-  .workCaption {
-    padding-top: var(--sp-2);
-  }
-
-  /* Index: number and title on the first line, the facts on the second. */
-  .row {
-    grid-template-columns: 32px 1fr auto;
-    grid-template-areas:
-      "num title year"
-      ". kind client";
-    row-gap: 0;
-    padding: var(--sp-1) 0;
-  }
-  .row .num {
-    grid-area: num;
-  }
-  .rowTitle {
-    grid-area: title;
-  }
-  .rowYear {
-    grid-area: year;
-  }
-  .rowKind {
-    grid-area: kind;
-    font-size: var(--fs-1);
-  }
-  .rowClient {
-    grid-area: client;
-    justify-self: end;
-    font-size: var(--fs-1);
   }
 
   .service {

@@ -1,17 +1,15 @@
 import Link from "next/link";
 import { getT } from "@/lib/i18n";
-import MotionToggle from "@/components/MotionToggle";
 import Wordmark from "@/components/Wordmark";
 import styles from "./Footer.module.css";
 
 /* Global footer. A hairline, then two blocks on the 12-column grid: the
    studio and its address from column 1, the pages as one running line from
-   column 7. Under them a line with the copyright, the two legal pages and
-   the motion switch.
+   column 7. Under them a line with the copyright and the two legal pages.
 
    No column headings: the reader knows a list of page names when they see
-   one. The motion switch lives here, not in the header, while some pages
-   still move. It goes when the last one stops. */
+   one. There is no motion switch: nothing on the site moves by itself any
+   more (the films play only when started). */
 export default async function Footer() {
   const t = await getT();
   return (
@@ -49,7 +47,6 @@ export default async function Footer() {
           <Link href="/impressum" className={styles.small}>{t("footer.link.impressum")}</Link>
           <Link href="/datenschutz" className={styles.small}>{t("footer.link.datenschutz")}</Link>
         </nav>
-        <MotionToggle label={t("motion.label")} name={t("aria.motion")} />
       </div>
     </footer>
   );

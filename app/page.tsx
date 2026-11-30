@@ -1,8 +1,9 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Section, WorkIndex, WorkPlates } from "@/components/sheet/Sheet";
 import { annotationLine, workAnnotation } from "@/components/work/WorkAnno";
+import { listedWork } from "@/components/work/listed";
 import { getLocale, getT, type Translate } from "@/lib/i18n";
 import { thumbAlt } from "@/lib/alt";
 import { getMediaSize } from "@/lib/mediaSizes";
@@ -75,16 +76,6 @@ function description(work: Work, t: Translate): string | undefined {
   return undefined;
 }
 
-/** How many of the 12 columns a work's image takes, by its proportion:
-    landscape 9, square 6, portrait 5. Its caption starts two columns on. */
-function span(src: string): number {
-  const { width, height } = getMediaSize(src);
-  const r = width / height;
-  if (r >= 1.3) return 9;
-  if (r >= 0.9) return 6;
-  return 5;
-}
-
 export default async function HomePage() {
   const t = await getT();
   const hero = mustGet(HERO.slug);
@@ -127,73 +118,22 @@ export default async function HomePage() {
       </section>
 
       {/* ── 2 · The work ────────────────────────────────────────────────
-          Three works at the size their proportion allows, then every work
-          as one line of an index. */}
-      <section className={styles.section} aria-labelledby="nk-home-works">
-        <div className={styles.head}>
-          <h2 id="nk-home-works" className={styles.label}>
-            {t("home.selected")}
-          </h2>
-        </div>
+          Three works at size, then every work as one line of an index. The
+          same blocks /arbeiten is set from (components/sheet). */}
+      <Section id="nk-home-works" label={t("home.selected")}>
+        <WorkPlates
+          works={featured.map((work) => ({ ...listedWork(work, t), text: description(work, t) }))}
+        />
+      </Section>
 
-        <div className={styles.works}>
-          {featured.map((work) => {
-            const size = getMediaSize(work.thumb);
-            const cols = span(work.thumb);
-            const text = description(work, t);
-            return (
-              <article
-                key={work.slug}
-                className={styles.work}
-                style={{ "--span": cols } as CSSProperties}
-              >
-                <Link href={`/arbeiten/${work.slug}`} className={styles.workImage}>
-                  <Image
-                    src={work.thumb}
-                    alt={thumbAlt(work, t)}
-                    width={size.width}
-                    height={size.height}
-                    sizes={`(max-width: 899px) calc(100vw - 32px), ${Math.round((cols / 12) * 100)}vw`}
-                    className={styles.image}
-                  />
-                </Link>
-                <div className={styles.workCaption}>
-                  <h3 className={styles.workTitle}>
-                    <Link href={`/arbeiten/${work.slug}`}>{work.title}</Link>
-                  </h3>
-                  <p className={styles.meta}>{annotation(work, t)}</p>
-                  {text ? <p className={styles.workText}>{text}</p> : null}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className={`${styles.head} ${styles.indexHead}`}>
-          <h2 id="nk-home-index" className={styles.label}>
-            {t("work.back")}
-          </h2>
-          <span className={styles.count}>
-            {t("home.index.count").replace("{count}", String(WORKS.length))}
-          </span>
-        </div>
-        <ol className={styles.index} aria-labelledby="nk-home-index">
-          {WORKS.map((work, i) => {
-            const anno = workAnnotation(work, t);
-            return (
-              <li key={work.slug}>
-                <Link href={`/arbeiten/${work.slug}`} className={styles.row}>
-                  <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className={styles.rowTitle}>{work.title}</span>
-                  <span className={styles.rowKind}>{anno.kind}</span>
-                  <span className={styles.rowYear}>{anno.year}</span>
-                  <span className={styles.rowClient}>{anno.client ?? ""}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+      <Section
+        id="nk-home-index"
+        label={t("work.back")}
+        fact={t("home.index.count").replace("{count}", String(WORKS.length))}
+        near
+      >
+        <WorkIndex works={WORKS.map((work) => listedWork(work, t))} labelledBy="nk-home-index" />
+      </Section>
 
       {/* ── 3 · Services ────────────────────────────────────────────────
           Three lines, no fields of colour. Then the pages written for each

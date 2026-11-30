@@ -1,133 +1,128 @@
-/* The print passport — the sheet on its paper mount beside its Schriftfeld,
-   price and checkout. Moved here from /arbeiten/[slug] when the prints left
-   the wall for the shop. */
+/* One print: the sheet on columns 1 to 7, the passport (its facts), the
+   price and the way to order from column 9. Values from docs/style.md. */
 
 .body {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 48px);
+  margin-top: var(--sp-4);
+  padding-inline: var(--gutter);
 }
 
-/* ── Print passport ─────────────────────────────────────────────────── */
 .print {
   display: grid;
-  /* The sheet is the point — it takes the wider column, the passport the rest. */
-  grid-template-columns: 1.35fr 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
   align-items: start;
 }
 
-/* Paper frame the sheet is mounted on. */
+/* The print as it hangs: a hairline frame, the paper inside it. */
 .frame {
+  grid-column: 1 / span 7;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(1.5rem, 3vw, 2.75rem);
-  background: var(--paper);
-  border: 1px solid var(--ink);
+  padding: var(--sp-4);
+  background: var(--ground);
+  border: 1px solid var(--hair);
 }
 .art {
   display: block;
   max-width: 100%;
-  min-width: 0; /* Safari flex: keep the img from ignoring max-width */
+  min-width: 0;
   height: auto;
 }
 
 .info {
-  color: var(--paper);
+  grid-column: 9 / -1;
+  color: var(--text);
 }
 
-/* Schriftfeld — the data engraved on the sheet, restated as the product's
-   centrepiece: a hairline-ruled box of small, uppercase dt/dd pairs.
-
-   It was set in Space Mono, which held every figure to one width for free.
-   The face is gone, so the one thing that mattered about it here is asked for
-   by name: a year, a coordinate and a sheet size read as measurements, and
-   measurements in a stacked column have to sit on the same rhythm. */
+/* Facts as label / value pairs between hairlines, the figures on one
+   rhythm. */
 .passport {
   margin: 0;
-  border: 1px solid var(--nk-hair);
-  background: var(--frame);
-  color: var(--paper);
-  font-size: 0.8125rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  border-top: 1px solid var(--hair);
   font-variant-numeric: tabular-nums;
 }
 .passport > div {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1.25rem;
-  padding: 0.5rem 0.85rem;
-}
-.passport > div + div {
-  border-top: 1px solid var(--nk-hair);
+  gap: var(--sp-2);
+  padding: var(--sp-1) 0;
+  border-bottom: 1px solid var(--hair);
 }
 .passport dt {
   flex: none;
-  opacity: 0.6;
+  font-size: var(--fs-1);
+  color: var(--muted);
 }
 .passport dd {
   margin: 0;
   min-width: 0;
+  font-size: var(--fs-2);
   text-align: right;
 }
 
 .lead {
-  margin: 1.5rem 0 0;
-  max-width: 52ch;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--paper);
-  opacity: 0.8;
+  margin: var(--sp-3) 0 0;
+  max-width: 34em;
+  font-size: var(--fs-2);
+  line-height: 24px;
 }
 
 .buy {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
-  margin-top: clamp(1.75rem, 4vh, 2.5rem);
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-4);
 }
 .price {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--paper);
+  font-size: var(--fs-3);
+  font-weight: 500;
 }
-
 .btn {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 16px;
-  border: none;
-  background: var(--accent-on-paper);
-  color: var(--paper);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  background: var(--text);
+  color: var(--ground);
+  font-size: var(--fs-2);
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
-
-.note {
-  margin: 0.9rem 0 0;
-  max-width: 52ch;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  opacity: 0.8;
+.btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-@media (max-width: 899px) {
-  .btn {
-    min-height: 44px;
+.note {
+  margin: var(--sp-2) 0 0;
+  max-width: 34em;
+  font-size: var(--fs-1);
+  line-height: 20px;
+  color: var(--muted);
+}
+
+@media (max-width: 1199px) {
+  .frame {
+    grid-column: 1 / span 6;
+  }
+  .info {
+    grid-column: 8 / -1;
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .print {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    display: block;
+  }
+  .frame {
+    padding: var(--sp-2);
+  }
+  .info {
+    margin-top: var(--sp-4);
   }
 }
