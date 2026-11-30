@@ -195,53 +195,45 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 14px 20px;
+  min-height: 44px;
+  padding: 0 var(--sp-2);
   background: none;
-  /* A control's boundary is non-text contrast (WCAG 1.4.11, 3:1): the hairline
-     was 1.84:1 on ink. --nk-control is paper at .5 = 4.25:1 on ink. */
-  border: 1px solid var(--nk-control);
-  color: var(--paper);
-  font-family: var(--headline-font);
-  font-size: 15px;
-  font-weight: 700;
+  /* A control's boundary is non-text contrast (WCAG 1.4.11): --control
+     is 3.1:1 on the ground. */
+  border: 1px solid var(--control);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-2);
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.01em;
   white-space: nowrap;
   user-select: none;
   cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease,
-    color 0.18s ease;
 }
 
 .nk-chip:hover {
-  border-color: var(--paper);
+  border-color: var(--text);
 }
 
-/* Creme, and that is the whole of it. */
+/* Chosen: the chip is filled with the type colour, the ground's colour is
+   its type. No red: the chosen chip is a state, not the page's one mark. */
 .nk-chip[aria-pressed="true"],
 .nk-chip:has(input:checked) {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ground);
 }
 
-/* The ring belongs to the chip, never to the pixel-sized radio inside it. It
-   stands 2px outside the chip, on the page's ink, so it is paper even for the
-   chosen (paper-filled) chip: 13.3:1 against the ground it is drawn on. */
 .nk-chip:focus-visible,
 .nk-chip:has(input:focus-visible) {
-  outline: 2px solid var(--paper);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
-/* A phone takes the row on two lines; it only needs to tighten, not to
-   scroll. 13px is the floor — the chip was 11px here. */
 @media (max-width: 767px) {
   .nk-chip {
-    padding: 12px 14px;
-    font-size: 13px;
-    letter-spacing: 0;
+    padding: 0 var(--sp-2);
+    font-size: var(--fs-2);
   }
 }
 

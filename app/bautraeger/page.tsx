@@ -1,42 +1,30 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import Reveal from "@/components/Reveal";
-import PlateHead from "@/components/nokta/PlateHead";
-import RidgeField from "@/components/nokta/RidgeField";
-import SectionRule from "@/components/nokta/SectionRule";
+import { Closing, Note, PageHead, Rows, Section, WorkStrip } from "@/components/sheet/Sheet";
+import { annotationLine, workAnnotation } from "@/components/work/WorkAnno";
 import { getLocale, getT } from "@/lib/i18n";
 import { serviceJsonLd, titleWithoutSite } from "@/lib/jsonld";
 import { thumbAlt } from "@/lib/alt";
-import { getMediaSize } from "@/lib/mediaSizes";
-import { PROJECTS } from "@/lib/projects";
 import { socialMetadata } from "@/lib/socialMeta";
-import viz from "../3d-visualisierung/page.module.css";
-import note from "../styles/audience.module.css";
-import styles from "./page.module.css";
+import { getWork } from "@/lib/works";
 
-/* /bautraeger: rendered in the visitor's language (cookie, ?lang= or the
-   toggle) via getT, with German fallback per key. Linked from the homepage hero
-   and the footer; /fuer-bautraeger (the URL on the letters) 308s here. In the
-   sitemap, and indexable.
+/* /bautraeger: where the acquisition letters to developers land
+   (/fuer-bautraeger 308s here). In the sitemap, and indexable.
 
-   "Was wir brauchen" came over from the retired /fuer-bautraeger, with its
-   keys (bt.needs.*, bt.need.*).
-
-   The first five services are the ones the visualisation page already names.
-   The last four are the same set the architect page carries, worded here
-   for residential developers. Nothing here names a price, a deadline, a
-   client or a city. */
+   In the order the reader asks: what they get (head), what it looks like
+   (three housing renderings), the services, how a job runs, what we need,
+   how to ask. The sample-image offer stands in the closing note, without
+   a price. Nothing here names a price, a deadline, a client or a city. */
 
 const PATH = "/bautraeger";
+const CTA = "/kontakt?kind=visualisierung";
 
 const SERVICES = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
 const STEPS = [0, 1, 2, 3] as const;
 const NEEDS = [0, 1, 2, 3, 4] as const;
 
-/* Housing projects already in lib/projects.ts, in the order the wall leads
-   with them. A slug that is not in the file is skipped. */
+/* Housing renderings from lib/works.ts. A slug that is not there is
+   skipped. */
 const HOUSING = ["sanktgores", "beatbuilding", "binome"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -53,13 +41,22 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function BautraegerDraftPage() {
+export default async function BautraegerPage() {
   const t = await getT();
   const locale = await getLocale();
-  const title = `${t("bautraeger.heading")}.`;
-  const projects = HOUSING.flatMap((slug) => {
-    const project = PROJECTS.find((item) => item.slug === slug);
-    return project ? [project] : [];
+  const works = HOUSING.flatMap((slug) => {
+    const work = getWork(slug);
+    return work
+      ? [
+          {
+            href: `/arbeiten/${work.slug}`,
+            src: work.thumb,
+            alt: thumbAlt(work, t),
+            title: work.title,
+            meta: annotationLine(workAnnotation(work, t)),
+          },
+        ]
+      : [];
   });
 
   return (
@@ -73,86 +70,48 @@ export default async function BautraegerDraftPage() {
           inLanguage: locale,
         })}
       />
-      <PlateHead title={title}>
-        <RidgeField motto={title} />
-      </PlateHead>
 
-      <section className={styles.lede}>
-        <p className={viz.body}>{t("bautraeger.lede")}</p>
-      </section>
+      <PageHead
+        title={t("bautraeger.heading")}
+        lead={t("bautraeger.lede")}
+        action={{ href: CTA, label: t("bt.cta.button") }}
+      />
 
-      <section className={viz.section} aria-labelledby="nk-bautraeger-svc">
-        <SectionRule id="nk-bautraeger-svc" label={t("bautraeger.services")} />
-        <div className={viz.uses}>
-          {SERVICES.map((i) => (
-            <Reveal key={i} delay={(i % 3) * 90}>
-              <h3 className={viz.itemTitle}>{t(`bautraeger.svc.${i}.title`)}</h3>
-              <p className={viz.itemText}>{t(`bautraeger.svc.${i}.text`)}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <Section id="nk-bt-work" label={t("viz.work.label")}>
+        <WorkStrip works={works} />
+      </Section>
 
-      <section className={viz.section} aria-labelledby="nk-bautraeger-work">
-        <SectionRule id="nk-bautraeger-work" label={t("viz.work.label")} />
-        <ul className={viz.works}>
-          {projects.map((project, i) => {
-            const { width, height } = getMediaSize(project.thumb);
-            return (
-              <Reveal as="li" key={project.slug} className={viz.work} delay={i * 90}>
-                <Link href={`/arbeiten/${project.slug}`} className={viz.workLink}>
-                  <span className={viz.workFrame}>
-                    <Image
-                      src={project.thumb}
-                      alt={thumbAlt({ title: project.title, kind: "rendering" }, t)}
-                      width={width}
-                      height={height}
-                      sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1199px) 45vw, 460px"
-                      className={viz.workImg}
-                    />
-                  </span>
-                  <span className={viz.workTitle}>{project.title}</span>
-                  <span className={viz.workText}>{t(`projects.desc.${project.slug}`)}</span>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </ul>
-      </section>
+      <Section id="nk-bt-svc" label={t("bautraeger.services")}>
+        <Rows
+          rows={SERVICES.map((i) => ({
+            title: t(`bautraeger.svc.${i}.title`),
+            text: t(`bautraeger.svc.${i}.text`),
+          }))}
+        />
+      </Section>
 
-      <section className={viz.section} aria-labelledby="nk-bautraeger-steps">
-        <SectionRule id="nk-bautraeger-steps" label={t("bautraeger.steps")} />
-        <ol className={viz.steps}>
-          {STEPS.map((i) => (
-            <li key={i} className={viz.step}>
-              <h3 className={viz.itemTitle}>{t(`viz.step.${i}.title`)}</h3>
-              <p className={viz.itemText}>{t(`bautraeger.step.${i}`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Section id="nk-bt-steps" label={t("bautraeger.steps")} near>
+        <Rows
+          ordered
+          rows={STEPS.map((i) => ({
+            mark: String(i + 1).padStart(2, "0"),
+            title: t(`viz.step.${i}.title`),
+            text: t(`bautraeger.step.${i}`),
+          }))}
+        />
+      </Section>
 
-      <section className={viz.section} aria-labelledby="nk-bautraeger-needs">
-        <SectionRule id="nk-bautraeger-needs" label={t("bt.needs.label")} />
-        <div className={note.needs}>
-          <p className={viz.itemText}>{t("bt.needs.text")}</p>
-          <ul className={viz.services}>
-            {NEEDS.map((i) => (
-              <li key={i}>{t(`bt.need.${i}`)}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Section id="nk-bt-needs" label={t("bt.needs.label")} near>
+        <Note>{t("bt.needs.text")}</Note>
+        <Rows rows={NEEDS.map((i) => ({ title: t(`bt.need.${i}`) }))} />
+      </Section>
 
-      <section className={viz.cta}>
-        <div>
-          <p className={viz.ctaText}>{t("bt.cta.text")}</p>
-          <p className={note.ctaNote}>{t("bt.cta.note")}</p>
-        </div>
-        <Link href="/kontakt?kind=visualisierung" className={viz.ctaFill}>
-          {t("bt.cta.button")}
-        </Link>
-      </section>
+      <Closing
+        id="nk-bt-cta"
+        title={t("bt.cta.text")}
+        note={t("bt.cta.note")}
+        action={{ href: CTA, label: t("bt.cta.button") }}
+      />
     </main>
   );
 }

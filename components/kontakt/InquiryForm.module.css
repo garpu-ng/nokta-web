@@ -1,163 +1,119 @@
-/* The inquiry form. Underlines and hairlines only — no filled fields, no
-   rounded corners, nothing that reads as a web form rather than as a sheet
-   waiting to be written on.
+/* The inquiry form (components/kontakt/InquiryForm.tsx). Values from
+   docs/style.md: one face, square edges, 1px control borders at 3:1, no
+   shadow, no motion. The logic is untouched; only these rules changed.
 
-   Two controls on it are hidden from sight and neither is styled here: the
-   radio that IS each chip's control (step 01) and the file input under the
-   message, both in the global .nk-sr-only (app/styles/base.css). Hidden from
-   sight only, never from the keyboard or the accessibility tree. Every field
-   carries its written label in view above it; placeholders are not labels. */
+   Every field carries its written label above it; placeholders are not
+   labels. The radio inside each chip and the file input are hidden from
+   sight only (.nk-sr-only), never from the keyboard. */
 
-/* The rule every field is drawn with. --nk-hair (.22) is a divider's weight,
-   1.9:1 on ink; a control's edge has to clear 3:1 (WCAG 1.4.11), and paper
-   at .45 lands at 3.7:1. */
 .form {
-  --field-rule: var(--control);
   display: block;
+  max-width: 720px;
 }
 
 .fieldset {
-  margin: 0 0 40px;
+  margin: 0 0 var(--sp-4);
   padding: 0;
-  border: none;
+  border: 0;
 }
 
-/* The step labels — "01 · Worum geht es?" and its two siblings. The first is
-   a <legend>, the others are paragraphs; both are set the same, so the three
-   steps read as one numbered series. */
+/* The three steps: a numbered series of small labels. */
 .step {
   display: block;
-  margin: 0 0 16px;
+  margin: 0 0 var(--sp-2);
   padding: 0;
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.6; /* 5.5:1 */
+  font-size: var(--fs-1);
+  line-height: 24px;
+  color: var(--muted);
 }
 
-/* The label over each field, always in view. Paper at full strength: it is
-   what the field is called, not a hint. */
 .label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-2);
+  line-height: 24px;
 }
 
-/* ── 01 · the chips ────────────────────────────────────────────────── */
-
-/* The chips themselves are the site's .nk-chip (app/styles/base.css), worn
-   unchanged by the wall's material filter on /arbeiten — including the focus
-   ring, which belongs to the chip and not to the pixel-sized radio inside it.
-   This row used to describe its own: mono caps in a hairline box with a 2px
-   red frame drawn round the chosen one. Two rows offering the same thing in
-   two vocabularies was one too many, and the frame went with the mono — a
-   creme fill states it on its own. All that is left here is the row. */
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--sp-1);
 }
-
-/* ── 02 · name and address ─────────────────────────────────────────── */
 
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 28px;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
 }
 
 .underline {
   display: block;
 }
 
-.input {
+.input,
+.textarea {
+  display: block;
   width: 100%;
-  padding: 12px 0;
-  background: none;
-  border: none;
-  border-bottom: 1px solid var(--field-rule);
-  color: var(--paper);
-  font-size: 18px;
-  transition: border-color 0.18s ease;
+  background: var(--ground);
+  border: 1px solid var(--control);
+  border-radius: 0;
+  color: var(--text);
+  font-size: var(--fs-2);
 }
-.input:focus {
-  outline: none;
-  border-color: var(--accent);
+.input {
+  min-height: 48px;
+  padding: 0 var(--sp-2);
 }
-/* The keyboard still gets a ring — .input:focus drops the default outline for
-   the pointer, and this puts one back for anyone tabbing. */
-.input:focus-visible {
-  outline: 2px solid var(--nk-focus);
-  outline-offset: 4px;
+.textarea {
+  min-height: 176px;
+  padding: var(--sp-2);
+  line-height: 24px;
+  resize: vertical;
 }
-
-/* Only the message keeps a placeholder, as an example of what to write. It
-   still clears 4.5:1 like body text: on this ink, .62 lands at 5.8:1. */
+.input:hover,
+.textarea:hover {
+  border-color: var(--text);
+}
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-color: var(--text);
+}
 .input::placeholder,
 .textarea::placeholder {
   color: var(--muted);
 }
 
-/* A field the reader has been sent back to. The rule is the signal — colour
-   alone would not carry it — and it is only ever set after a send attempt. */
+/* An invalid field: red border plus the error text, never colour alone.
+   Only set after a send attempt. */
 .input[aria-invalid="true"],
 .textarea[aria-invalid="true"] {
   border-color: var(--accent);
+  border-width: 2px;
 }
-
-/* ── 03 · the message ──────────────────────────────────────────────── */
-
-.textarea {
-  display: block;
-  width: 100%;
-  padding: 18px;
-  background: none;
-  border: 1px solid var(--field-rule);
-  color: var(--paper);
-  font-size: 17px;
-  line-height: 1.6;
-  resize: vertical;
-  transition: border-color 0.18s ease;
-}
-.textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-.textarea:focus-visible {
-  outline: 2px solid var(--nk-focus);
-  outline-offset: 2px;
-}
-
-/* ── Attachments ───────────────────────────────────────────────────── */
 
 .files {
-  margin-top: 28px;
+  margin-top: var(--sp-4);
 }
 
-/* The picker's label, drawn as the form's secondary button (the ghost's
-   outline). The input inside is the control; the ring is drawn here when it
-   has keyboard focus, since the input itself is a pixel. */
 .pick {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 10px 20px;
-  border: 1px solid var(--field-rule);
-  color: var(--paper);
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--control);
+  color: var(--text);
+  font-size: var(--fs-2);
   cursor: pointer;
-  transition: border-color 0.18s ease;
 }
 .pick:hover {
-  border-color: var(--paper);
+  border-color: var(--text);
 }
 .pick:has(input:focus-visible) {
-  outline: 2px solid var(--nk-focus);
-  outline-offset: 4px;
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 .pick:has(input[aria-invalid="true"]) {
   border-color: var(--accent);
@@ -165,70 +121,56 @@
 
 .hint {
   max-width: 60ch;
-  margin: 12px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  opacity: 0.7; /* 7.1:1 */
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-1);
+  line-height: 20px;
+  color: var(--muted);
 }
 
 .fileList {
-  margin: 16px 0 0;
+  margin: var(--sp-2) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--nk-hair);
+  border-top: 1px solid var(--hair);
 }
-
 .fileRow {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--nk-hair);
-  font-size: 15px;
+  gap: var(--sp-2);
+  min-height: 44px;
+  border-bottom: 1px solid var(--hair);
+  font-size: var(--fs-2);
 }
-
 .fileName {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 .fileSize {
   flex: none;
-  font-size: 14px;
-  opacity: 0.7;
+  font-size: var(--fs-1);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-
-/* A text button: underlined, so it reads as an action without a box. */
 .remove {
   flex: none;
-  min-height: 32px;
-  padding: 4px 0;
+  min-height: 44px;
+  padding: 0 var(--sp-1);
   background: none;
-  border: none;
-  color: var(--paper);
-  font-size: 14px;
+  border: 0;
+  color: var(--text);
+  font-size: var(--fs-1);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.remove:hover {
-  color: var(--accent-on-ink);
-}
-.remove:focus-visible {
-  outline: 2px solid var(--nk-focus);
-  outline-offset: 2px;
-}
-
 .fileTotal {
-  margin: 10px 0 0;
-  font-size: 14px;
-  opacity: 0.7;
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-1);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* Off-screen, out of the tab order, and never announced. */
 .honeypot {
   position: absolute;
   left: -9999px;
@@ -238,176 +180,120 @@
   pointer-events: none;
 }
 
-/* ── Submit ────────────────────────────────────────────────────────── */
-
 .submitRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  margin-top: 28px;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-4);
 }
 
-/* On --accent-on-paper rather than the mark red: paper words on #b83636 are
-   4.4:1, on #ae3232 they clear AA at 4.85:1. */
+/* The same button the rest of the site has: ink field, ground type. */
 .submit {
   min-height: 48px;
-  padding: 14px 28px;
-  background: var(--accent-on-paper);
-  border: none;
-  color: var(--paper);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 0 var(--sp-3);
+  background: var(--text);
+  border: 0;
+  color: var(--ground);
+  font-size: var(--fs-2);
+  font-weight: 500;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease;
 }
 .submit:hover:not(:disabled) {
-  transform: translateY(-3px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .submit:disabled {
   cursor: progress;
-  opacity: 0.7;
+  background: var(--muted);
 }
 
-/* The promise beside the button, the one line on the page that answers
-   "what happens after I press send". .7 is 7.1:1 on this ink. */
 .sla {
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.7;
+  font-size: var(--fs-1);
+  color: var(--muted);
 }
 
-/* What the data is for, under the button, with the way to the full text. */
 .privacy {
   max-width: 60ch;
-  margin: 16px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  opacity: 0.75;
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-1);
+  line-height: 20px;
+  color: var(--muted);
 }
 .privacyLink {
-  display: inline-block;
-  min-height: 24px;
-  color: var(--paper);
+  color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.privacyLink:hover {
-  color: var(--accent-on-ink);
-}
 
-/* Failure, in the same voice as the success panel: an accent rule and a line
-   of small caps, never a browser alert. */
+/* An error: a red rule on the left and plain words. Never a browser alert,
+   never colour alone. */
 .error {
-  margin: 24px 0 0;
-  padding: 16px 18px;
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-1) 0 var(--sp-1) var(--sp-2);
   border-left: 2px solid var(--accent);
-  font-size: 13px;
-  line-height: 1.7;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: var(--fs-2);
+  line-height: 24px;
 }
-
-/* Beside the file field the line names files, and a file name set in caps
-   is a different name. Same voice otherwise. */
 .fileError {
-  text-transform: none;
-  letter-spacing: 0.02em;
+  font-size: var(--fs-1);
 }
 
-/* ── The sent panel ────────────────────────────────────────────────── */
-
+/* Sent: the form is replaced by this. A hairline box, the red dot as the
+   studio's mark, the sentence. */
 .panel {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  padding: 56px 40px;
-  border: 1px solid var(--accent);
+  gap: var(--sp-2);
+  max-width: 720px;
+  padding: var(--sp-4);
+  border: 1px solid var(--hair);
 }
-
-/* The studio's dot, at the size it is when it means "arrived". */
 .disc {
-  width: 20px;
-  height: 20px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--accent);
 }
-
 .panelTitle {
   margin: 0;
-  font-family: var(--headline-font);
-  font-size: clamp(30px, 3.6vw, 44px);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  font-size: var(--fs-4);
+  font-weight: 500;
+  line-height: 40px;
 }
-
+.panelTitle:focus {
+  outline: none;
+}
 .panelBody {
   margin: 0;
-  max-width: 480px;
-  font-size: 17px;
-  line-height: 1.6;
-  opacity: 0.75;
-  text-wrap: pretty;
+  max-width: 34em;
+  font-size: var(--fs-2);
+  line-height: 24px;
 }
-
 .ghost {
-  margin-top: 12px;
-  padding: 14px 22px;
+  min-height: 44px;
+  margin-top: var(--sp-1);
+  padding: 0 var(--sp-2);
   background: none;
-  border: 1px solid var(--field-rule);
-  color: var(--paper);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border: 1px solid var(--control);
+  color: var(--text);
+  font-size: var(--fs-2);
   cursor: pointer;
-  transition: border-color 0.18s ease;
 }
 .ghost:hover {
-  border-color: var(--paper);
+  border-color: var(--text);
 }
 
-/* ── Phone ─────────────────────────────────────────────────────────── */
 @media (max-width: 899px) {
   .pair {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: var(--sp-3);
   }
   .panel {
-    padding: 40px 24px;
+    padding: var(--sp-3);
   }
-  .submitRow {
-    gap: 14px;
-  }
-  /* Touch targets: 44px on a phone. */
-  .remove,
-  .privacyLink {
-    min-height: 44px;
-  }
-  .remove {
-    padding-inline: 8px;
-  }
-  .privacyLink {
-    display: inline-flex;
-    align-items: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .input,
-  .textarea,
-  .submit,
-  .ghost,
-  .pick {
-    transition: none;
-  }
-  .submit:hover:not(:disabled) {
-    transform: none;
+  .submit {
+    width: 100%;
   }
 }

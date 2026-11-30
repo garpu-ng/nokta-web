@@ -1,128 +1,66 @@
-/* /kontakt — the page's title knocked into its own plate, then the intro,
-   then the form with the studio's address in a rail beside it. */
-
-/* The masthead is not here: the plate, its frame and the real h1 all moved to
-   components/nokta/PlateHead.module.css when every page started wearing one.
-   This file used to keep its own .plateHead, .fieldPlate and .srOnly next to
-   them, referenced by nothing — and the stale .fieldPlate still claimed
-   aspect-ratio: 3 where the page has rendered at 4.44 for some time, which is
-   the kind of leftover somebody eventually trusts. */
-
-.head {
-  padding: 40px var(--nk-gutter) 48px;
-  border-bottom: 1px solid var(--nk-hair);
-}
-
-.intro {
-  margin: 0;
-  max-width: 62ch;
-  font-size: 19px;
-  line-height: 1.6;
-  opacity: 0.75;
-  text-wrap: pretty;
-}
+/* /kontakt: head (components/sheet), then the form on columns 1 to 7 and
+   the direct address from column 9. Values from docs/style.md. */
 
 .body {
   display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 80px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
   align-items: start;
-  padding: 64px var(--nk-gutter) 88px;
+  margin-top: var(--sp-5);
+  padding: var(--sp-4) var(--gutter) 0;
+  border-top: 1px solid var(--hair);
+  margin-inline: var(--gutter);
+  padding-inline: 0;
 }
-
-/* ── Rail ──────────────────────────────────────────────────────────── */
+.body > :first-child {
+  grid-column: 1 / span 7;
+}
 
 .rail {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-/* The brand dot at signature scale, and a link — 200px of red that answers
-   the hand before a word has been read. */
-.disc {
-  display: block;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: var(--accent);
-  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.disc:hover {
-  transform: scale(1.04);
+  grid-column: 9 / -1;
 }
 
 .railLabel {
-  margin: 0 0 10px;
-  font-size: 13px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  opacity: 0.6; /* 5.5:1 */
+  margin: 0;
+  font-size: var(--fs-1);
+  line-height: 24px;
+  color: var(--muted);
 }
 
 .railMail {
-  font-family: var(--headline-font);
-  font-size: clamp(20px, 2vw, 26px);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--paper);
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-3);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
   overflow-wrap: anywhere;
-  transition: color 0.18s ease;
-}
-.railMail:hover {
-  color: var(--accent-on-ink);
-}
-
-.hair {
-  height: 1px;
-  margin: 0;
-  border: none;
-  background: var(--nk-hair);
 }
 
 .address {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.7;
-  opacity: 0.7;
+  margin: var(--sp-3) 0 0;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--hair);
+  font-size: var(--fs-2);
+  line-height: 24px;
+  color: var(--muted);
 }
 
-/* ── Tablet ────────────────────────────────────────────────────────── */
 @media (max-width: 1199px) {
-  .body {
-    grid-template-columns: 1fr 320px;
-    gap: 48px;
+  .body > :first-child {
+    grid-column: 1 / span 8;
   }
-  .disc {
-    width: 160px;
-    height: 160px;
+  .rail {
+    grid-column: 10 / -1;
   }
 }
 
-/* ── Phone ─────────────────────────────────────────────────────────── */
 @media (max-width: 899px) {
-  .head {
-    padding-block: 28px 36px;
-  }
   .body {
-    grid-template-columns: 1fr;
-    gap: 56px;
-    padding-block: 48px 56px;
-  }
-  .disc {
-    width: 140px;
-    height: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .disc,
-  .railMail {
-    transition: none;
-  }
-  .disc:hover {
-    transform: none;
-  }
-}
-

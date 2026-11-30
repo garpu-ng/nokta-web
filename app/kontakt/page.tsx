@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import InquiryForm from "@/components/kontakt/InquiryForm";
-import InterferenceField from "@/components/nokta/InterferenceField";
-import PlateHead from "@/components/nokta/PlateHead";
+import { PageHead } from "@/components/sheet/Sheet";
 import { getLocale, getT } from "@/lib/i18n";
 import { socialMetadata } from "@/lib/socialMeta";
 import styles from "./page.module.css";
 
-/* The page the site is for. Until Kolonnade it offered a mailto link and
-   nothing else, which is where the inquiries were going: the form is the
-   change, and the rail beside it keeps the direct address for anyone who
-   would rather write from their own mail client.
-
-   Since the plate became the house pattern this page carries one too, in the
-   variant written for it: two sources that approach and part, and the accent
-   struck on every dot where BOTH waves crest. On the page where two parties
-   are meant to find each other, the red is exactly the set of places they
-   agree — and it is dots, so the page's one sanctioned red FIELD is still the
-   rail's disc and nothing here spends it twice. */
+/* The page the site is for: the inquiry form is the site's only
+   conversion path. Head, then the form on columns 1 to 7 and the direct
+   address beside it from column 9, for anyone who would rather write from
+   their own mail client. No plate, no red disc: the form is the page.
+   The form's logic (and app/api/kontakt/route.ts) is unchanged; locally
+   the route answers 503 without KONTAKT_SMTP_PASS, by design. */
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -49,17 +43,10 @@ export default async function KontaktPage({
   const requested = (await searchParams).kind;
   const initialKind =
     typeof requested === "string" && KINDS.includes(requested) ? requested : undefined;
-  const title = `${t("kontakt.heading")}.`;
 
   return (
     <main>
-      <PlateHead title={title}>
-        <InterferenceField variant="meeting" motto={title} />
-      </PlateHead>
-
-      <section className={styles.head}>
-        <p className={styles.intro}>{t("kontakt.intro")}</p>
-      </section>
+      <PageHead title={t("kontakt.heading")} lead={t("kontakt.intro")} />
 
       <div className={styles.body}>
         <InquiryForm
@@ -108,24 +95,11 @@ export default async function KontaktPage({
           }}
         />
 
-        {/* ── Rail ─────────────────────────────────────────────────
-            The studio's mark at the size of a signature, and under it the
-            address in plain terms. The disc is a sanctioned red field — it IS
-            the brand dot at scale, and it is a link, so it is the one thing
-            here you can hit without reading anything. */}
         <aside className={styles.rail}>
-          <a
-            href="mailto:hallo@nokta-studio.de"
-            className={styles.disc}
-            aria-label={t("kontakt.mailAria")}
-          />
-          <div>
-            <p className={styles.railLabel}>{t("kontakt.direct")}</p>
-            <a href="mailto:hallo@nokta-studio.de" className={styles.railMail}>
-              hallo@nokta-studio.de
-            </a>
-          </div>
-          <hr className={styles.hair} />
+          <p className={styles.railLabel}>{t("kontakt.direct")}</p>
+          <a href="mailto:hallo@nokta-studio.de" className={styles.railMail}>
+            hallo@nokta-studio.de
+          </a>
           <p className={styles.address}>
             nokta Studio
             <br />

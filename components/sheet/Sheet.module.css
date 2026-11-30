@@ -1,0 +1,379 @@
+/* The shared blocks of a rebuilt page (components/sheet/Sheet.tsx).
+   Values from docs/style.md only. The page's <main> supplies nothing: each
+   block carries the gutter itself so a page is just blocks in order. */
+
+/* ── Shared ─────────────────────────────────────────────────────────── */
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--media);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  background: var(--text);
+  color: var(--ground);
+  font-size: var(--fs-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+.button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ── PageHead ───────────────────────────────────────────────────────── */
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  padding: var(--sp-5) var(--gutter) 0;
+}
+.head > * {
+  grid-column: 1 / span 8;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-5);
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lead {
+  grid-column: 1 / span 7;
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-3);
+  line-height: 32px;
+  text-wrap: pretty;
+}
+
+.body {
+  grid-column: 1 / span 6;
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-2);
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+.head .button {
+  justify-self: start;
+  margin-top: var(--sp-4);
+}
+
+/* ── Section ────────────────────────────────────────────────────────── */
+
+.section {
+  margin-top: var(--sp-6);
+  padding-inline: var(--gutter);
+}
+.near {
+  margin-top: var(--sp-5);
+}
+
+.register {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--sp-4);
+  padding-top: var(--sp-1);
+  border-top: 1px solid var(--hair);
+}
+.label {
+  margin: 0;
+  font-size: var(--fs-1);
+  font-weight: 400;
+  line-height: 24px;
+}
+.fact {
+  font-size: var(--fs-1);
+  line-height: 24px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Rows ───────────────────────────────────────────────────────────── */
+
+/* A list right under its register line: the line is the list's top rule. */
+.register + .rows {
+  margin-top: calc(-1 * var(--sp-4));
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: baseline;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--hair);
+}
+.short {
+  padding: var(--sp-1) 0;
+  min-height: 48px;
+  align-items: center;
+}
+
+.mark {
+  grid-column: 1;
+  font-size: var(--fs-1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rowTitle {
+  grid-column: 2 / span 4;
+  margin: 0;
+  font-size: var(--fs-3);
+  font-weight: 500;
+  line-height: 32px;
+}
+.short .rowTitle {
+  grid-column: 2 / span 10;
+  font-size: var(--fs-2);
+  font-weight: 400;
+  line-height: 24px;
+}
+.rowText {
+  grid-column: 7 / span 5;
+  margin: 0;
+  font-size: var(--fs-2);
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+.note {
+  max-width: 40em;
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-2);
+  line-height: 24px;
+}
+/* A note between the register line and its list moves the list down to
+   its normal place again. */
+.register + .note + .rows {
+  border-top: 1px solid var(--hair);
+}
+
+/* ── WorkStrip ──────────────────────────────────────────────────────── */
+
+.strips {
+  display: grid;
+  row-gap: var(--sp-5);
+}
+
+.strip {
+  display: flex;
+  gap: var(--col-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* flex-grow is the image's ratio (set inline), flex-basis 0: the row's
+   width is shared out in proportion, so all images in a row come out one
+   height. */
+.stripItem {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.stripLink {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+.stripLink:hover .stripTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.stripTitle {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-2);
+  font-weight: 500;
+  line-height: 24px;
+}
+.stripMeta {
+  display: block;
+  margin: 0;
+  font-size: var(--fs-1);
+  line-height: 24px;
+  color: var(--muted);
+}
+.stripText {
+  display: block;
+  max-width: 32em;
+  font-size: var(--fs-1);
+  line-height: 20px;
+}
+
+/* ── Feature ────────────────────────────────────────────────────────── */
+
+.feature {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: end;
+}
+.featureImage {
+  grid-column: 1 / span 5;
+  display: block;
+}
+.featureCaption {
+  grid-column: 7 / span 5;
+}
+.featureTitle {
+  margin: 0;
+  font-size: var(--fs-3);
+  font-weight: 500;
+  line-height: 32px;
+}
+.featureTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+.featureTitle a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.featureText {
+  max-width: 34em;
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-2);
+  line-height: 24px;
+}
+
+/* ── Closing ────────────────────────────────────────────────────────── */
+
+.closing {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin: var(--sp-6) var(--gutter) 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--hair);
+}
+.closing > * {
+  grid-column: 1 / span 7;
+}
+.closingTitle {
+  margin: 0;
+  font-size: var(--fs-4);
+  font-weight: 500;
+  line-height: 40px;
+}
+.closingNote {
+  max-width: 36em;
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-2);
+  line-height: 24px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+/* ── Tablet ─────────────────────────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .head > *,
+  .lead,
+  .body {
+    grid-column: 1 / -1;
+  }
+  .title {
+    font-size: var(--fs-4);
+    line-height: 40px;
+  }
+  .rowText {
+    grid-column: 7 / -1;
+  }
+  .closing > * {
+    grid-column: 1 / span 10;
+  }
+}
+
+/* ── Phone ──────────────────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  .head {
+    display: block;
+    padding-top: var(--sp-4);
+  }
+  .title {
+    font-size: var(--fs-4);
+    line-height: 36px;
+  }
+  .lead {
+    font-size: var(--fs-2);
+    line-height: 24px;
+  }
+  .head .button {
+    display: flex;
+    justify-content: center;
+  }
+  .section,
+  .closing {
+    margin-top: var(--sp-5);
+  }
+  .closing {
+    display: block;
+  }
+
+  .row {
+    grid-template-columns: 32px 1fr;
+    row-gap: var(--sp-1);
+  }
+  .row > .rowTitle,
+  .row > .rowText,
+  .short .rowTitle {
+    grid-column: 2;
+  }
+  /* Without a mark, a row uses the whole width. */
+  .row > .rowTitle:first-child,
+  .row > .rowTitle:first-child + .rowText {
+    grid-column: 1 / -1;
+  }
+
+  .strip {
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .stripItem {
+    flex: none;
+  }
+
+  .feature {
+    display: block;
+  }
+  .featureCaption {
+    padding-top: var(--sp-2);
+  }
+}
