@@ -1,70 +1,81 @@
 /* ══════════════════════════════════════════════════════════════════
-   Design tokens. The values come from docs/style.md and nowhere else:
-   change that file first, then this one.
+   Design tokens — the single source of truth for colour + type.
 
-   Light ground, dark type, one red. The red is #b83636, which measures
-   5.14:1 on the ground, so it may set words as well as marks. It stays
-   rare: at most one red thing per screen.
-
-   lib/colors.ts carries the same literals for code that cannot read a CSS
-   variable (OG cards, inline SVG). Keep both in sync.
+   Three colours, no themes — but since the Kolonnade redesign the sheet is
+   turned over: the page is always INK and the type is always PAPER. Paper
+   survives as a field for the one section that is still printed the old way
+   round (the Leistungen register on /studio), and --accent is the studio's
+   red. The red's rule loosened by exactly one notch: it may now be a FIELD
+   (the /studio → kontakt button, the contact disc), but never more than one
+   such field per page — everywhere else it stays a
+   dot, a folio or a closing period.
+   Every module reads these variables rather than hardcoding a colour.
+   NOTE: the same three values live in lib/colors.ts for the places that need a
+   literal (the generated OG cards, inline SVG marks) — keep them in sync.
    ══════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── Type: one family ─────────────────────────────────────────────
-     Schibsted Grotesk, loaded at 400 and 500 only (app/layout.tsx).
-     Japanese has no glyphs in it and falls through to the system face. */
-  --font: var(--font-schibsted), "Hiragino Sans", "Yu Gothic", "Noto Sans JP",
-    Arial, sans-serif;
+  /* Two faces. DM Sans sets everything that is read — body, and every
+     annotation, folio, spec line and label that used to be set in Space Mono
+     (which is gone: see app/layout.tsx). Those lines keep their size, their
+     tracking and their case, so the technical-annotation voice survives the
+     face that used to carry it. */
+  --wa-font: var(--font-dm-sans), Arial, sans-serif;
+  /* Shared headline face — used by semantic headings and display titles.
+     Syne carries the whole display register now; every headline size in the
+     design assumes its negative tracking, so no rule sets it at 0. */
+  --headline-font: var(--font-syne), Arial, sans-serif;
+  /* Keep the existing display token as an alias for component-scoped styles. */
+  --display-font: var(--headline-font);
 
-  /* The scale. Line heights are multiples of the 8px baseline. */
-  --fs-1: 13px; /* labels, captions */
-  --fs-2: 16px; /* body */
-  --fs-3: 20px; /* lead, work titles */
-  --fs-4: 28px; /* section statements */
-  --fs-5: 44px; /* the one headline of a page */
-  --fs-6: 64px; /* reserved, display only */
+  /* The studio's colours. */
+  --paper: #e9e0ce; /* the type — and the ground of the one paper section */
+  --ink: #1a1a18;   /* the page, top to bottom */
+  --accent: #b83636; /* the red mark — a dot, and now at most one field a page */
 
-  /* ── Colour ───────────────────────────────────────────────────────── */
-  --ground: #f3f1ec; /* the page */
-  --text: #1a1a18; /* 15.4:1 on --ground */
-  --muted: #6b6a65; /* captions and meta, 4.8:1 */
-  --hair: #cfccc4; /* 1px rules; replaces every shadow */
-  --control: #8a8881; /* edges of controls, 3.1:1 (WCAG 1.4.11) */
-  --accent: #b83636; /* 5.14:1: marks, the active page, words */
-  --media: #e7e4dd; /* behind an image while it loads */
-  --frame: #ebe8e1; /* an empty frame that is waiting on purpose */
+  /* The same red, at the two lightnesses small TYPE needs to be legible in it.
+     #b83636 is 3.00:1 on ink and 4.43:1 on paper: fine for a mark (a dot, a
+     folio, a closing period all clear the 3:1 that non-text and large type
+     ask), and under AA the moment it sets an 11px line. Same hue, same
+     saturation, lightness moved until each ground clears 4.5:1 —
+     4.64:1 on ink, 4.85:1 on paper. Use --accent for marks, these for words. */
+  --accent-on-ink: #d16161;
+  --accent-on-paper: #ae3232;
 
-  /* ── Space ────────────────────────────────────────────────────────── */
-  --sp-1: 8px;
-  --sp-2: 16px;
-  --sp-3: 24px;
-  --sp-4: 40px;
-  --sp-5: 64px;
-  --sp-6: 104px;
+  /* Every hairline rule drawn on the ink ground. Its counterpart on paper is
+     rgba(26,26,24,.22) — same weight, other way round. */
+  --nk-hair: rgba(233, 224, 206, 0.22);
+  /* The boundary of a CONTROL (a chip, an outlined button). A control's edge
+     is non-text contrast and has to clear 3:1 (WCAG 1.4.11); --nk-hair is
+     1.84:1 on ink, which is right for a rule and wrong for a button. Paper at
+     .5 over ink composites to 4.25:1. Decorative hairlines stay --nk-hair. */
+  --nk-control: rgba(233, 224, 206, 0.5);
+  /* Media ground: what sits behind an image or a video while it loads, so a
+     frame is never a hole in the page. */
+  --nk-media: #242420;
+  /* Empty-frame ground — a plate that is deliberately, visibly waiting. */
+  --nk-frame: #1f1f1c;
 
-  /* ── Grid ─────────────────────────────────────────────────────────── */
-  --gutter: 40px;
-  --col-gap: 24px;
-  --content-max: 1440px;
-  --header-h: 64px;
+  /* The page gutter. 40px is the design's figure; it tightens twice on the
+     way down to a phone. */
+  --nk-gutter: 40px;
 
-  /* ── Form ─────────────────────────────────────────────────────────── */
-  --radius: 0;
-  --radius-focus: 2px;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-  --dur: 200ms;
+  /* The sheet's width. Everything the reader sees — masthead, page, colophon,
+     the full-bleed film and the coloured bands alike — is laid on a column
+     this wide and centred (app/layout.module.css .shell). Past this width the
+     ink simply continues to the edges of the screen, so a large monitor shows
+     a sheet on a ground rather than a layout stretched to fit it. */
+  --content-max: 1500px;
 }
 
 @media (max-width: 1199px) {
   :root {
-    --gutter: 24px;
-    --col-gap: 16px;
+    --nk-gutter: 32px;
   }
 }
 
 @media (max-width: 899px) {
   :root {
-    --gutter: 16px;
+    --nk-gutter: 20px;
   }
 }

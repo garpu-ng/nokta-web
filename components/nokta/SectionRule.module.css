@@ -1,0 +1,157 @@
+/* Paint for the Registerband (see SectionRule.tsx).
+
+   The two line screens are the whole trick: near-identical rulings, 14px
+   against 15px. Where their lines coincide the band goes dark, where they
+   fall between each other it fills in and goes light, and because the second
+   screen creeps sideways those bands travel. That travelling beat is moiré —
+   the same artefact a printer gets from two screens at the wrong pitch, here
+   asked for on purpose. */
+
+/* The band runs the full measure and the name is laid over it, which is what
+   lets the name sit at the TRUE centre of the sheet: given a column of its
+   own it would be centred in whatever the band had left, and the eye can tell
+   the difference. */
+.rule {
+  position: relative;
+  padding: 0 var(--nk-gutter);
+}
+
+/* `overflow: hidden` is load-bearing — the screens run wider than the band so
+   the sliding one never drags an edge into view, and this is what trims them
+   back to the rule. */
+.band {
+  position: relative;
+  display: block;
+  height: 44px;
+  overflow: hidden;
+  /* A printed rule ends; a texture doesn't. Fading both ends stops the band
+     from reading as wallpaper that happens to be cropped by the gutter. */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+
+/* The first screen: 6px of paper every 14px. Coarse on purpose — a fine
+   ruling lands between device pixels and the browser's own anti-aliasing adds
+   a second, unwanted beat on top of the intended one. At this pitch every
+   line resolves cleanly at 1x and 2x alike, and the only pattern in the band
+   is the one that was asked for. Inset past the band's left and right edges
+   so the sliding copy always has material to bring in. */
+.screen {
+  position: absolute;
+  inset: 0 -24px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--paper) 0 6px,
+    transparent 6px 14px
+  );
+  opacity: 0.34;
+}
+
+/* The second screen, out of register by pitch rather than by angle — 15px
+   against 14px. That difference is the whole effect: two gratings of unequal
+   pitch beat at p₁p₂/|p₁−p₂|, here 210px, and because both rulings stay
+   vertical the fringes come out vertical too and travel ALONG the rule. A
+   rotation would have worked as well in principle, but its fringes run
+   perpendicular to the lines — horizontal, on a 44px band, at a period far
+   taller than the band itself, so not one whole fringe would ever be visible.
+   Wide short band, vertical fringes. */
+.screenTurned {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--paper) 0 6.4px,
+    transparent 6.4px 15px
+  );
+  animation: nk-moire 10s linear infinite;
+}
+
+/* Sliding the second screen by exactly one of its own pitches returns it to
+   an identical ruling, so the loop closes seamlessly — while the beat pattern
+   it makes with the first has travelled one full 210px fringe. */
+@keyframes nk-moire {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(15px);
+  }
+}
+
+/* ── The knockout ──────────────────────────────────────────────────
+   The name is laid over the band on the page's own ground, so the ruling
+   stops at its edge and picks up again after it.
+
+   Full height of the band, not the height of the type. A clearing sized to
+   the text leaves ruling running above and below it, and the eye reads that
+   as a label floating on top of the rule; carried the whole depth of the band
+   it is a BREAK in the rule instead — the ruling genuinely stops, the name
+   stands in the gap, and the ruling resumes. Same reason the creme lines run
+   the full height: everything in this band is either the ruling or the
+   absence of it. */
+
+.label {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  background: var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The section's heading. Set at the size a heading is set at rather than the
+   size a caption is: full paper, bold, and generously tracked, because this
+   is the one word that tells a reader which part of the page they are in. */
+.label {
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--paper);
+}
+
+@media (max-width: 899px) {
+  .band {
+    height: 34px;
+  }
+  /* The name keeps its clearing but gives up tracking and a couple of points
+     so a long one still sits inside the band's faded ends on a 320px sheet. */
+  .label {
+    /* 13px is the floor, and "Was wir für Architekturbüros machen" (35
+       characters) cannot sit on one 280px line at it, so on a phone the name
+       may take two lines inside the 34px band. width:max-content is what
+       lets the box grow past the 50% an absolutely placed box at left:50%
+       would otherwise be offered. */
+    width: max-content;
+    max-width: calc(100% - 2 * var(--nk-gutter));
+    padding: 0 10px;
+    font-size: 13px;
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* Reduced motion: the two screens stay out of register — the moiré is a fact
+   of the two rulings, not an animation — but the fringes stop travelling. */
+@media (prefers-reduced-motion: reduce) {
+  .screenTurned {
+    animation: none;
+  }
+}

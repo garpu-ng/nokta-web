@@ -1,95 +1,66 @@
-/* Header navigation. Values from docs/style.md. */
+/* The page names, set in the display face at caption size — small, but Syne,
+   so they belong to the headlines rather than to the body copy. */
 
-/* ── Wide: one row ────────────────────────────────────────────────── */
-/* The pages start on the grid line of column 7; the language closes the
-   row at the right edge. */
-.wide {
-  grid-column: 7 / -1;
+.nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-}
-
-.list {
-  display: flex;
-  gap: var(--sp-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 26px;
 }
 
 .link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-2);
-  color: var(--text);
+  position: relative;
+  /* 8px above and below the type is a 34px target instead of 22px; the
+     negative margin returns it, so the header's rhythm and the rule 4px
+     under the words stay where they were (the rule moves up with the
+     padding, see below). */
+  padding-block: 8px 12px;
+  margin-block: -8px;
+  color: var(--paper);
+  font-family: var(--headline-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
-}
-.link:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-.link[aria-current="page"] {
-  color: var(--accent);
+  transition: color 0.18s ease;
 }
 
-/* ── Narrow: the menu button and its panel ────────────────────────── */
-.menuButton {
-  display: none;
-  grid-column: 7 / -1;
-  justify-self: end;
-  appearance: none;
-  background: none;
-  border: 0;
-  min-height: 48px;
-  margin-right: calc(-1 * var(--sp-1));
-  padding: 0 var(--sp-1);
-  cursor: pointer;
-  font: inherit;
-  font-size: var(--fs-2);
-  color: var(--text);
+/* Only an inactive page offers itself; the one you are on stays paper. */
+.link:hover:not([aria-current="page"]) {
+  color: var(--accent-on-ink);
 }
 
-/* The panel spans the header's full grid, on a row of its own under the
-   wordmark. */
-.panel {
-  display: none;
+.rule {
+  position: absolute;
+  left: 0;
+  right: 6px;
+  bottom: 8px;
+  height: 2px;
+  background: var(--accent);
 }
 
-.panelList {
-  margin: 0 0 var(--sp-2);
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--hair);
-}
-
-.panelLink {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid var(--hair);
-  font-size: var(--fs-3);
-  color: var(--text);
-  text-decoration: none;
-}
-.panelLink[aria-current="page"] {
-  color: var(--accent);
-}
-
+/* ── Phone ───────────────────────────────────────────────────────────
+   The words tighten and gain vertical padding so each one clears the 44px
+   tap target even though the type stays at 15px. */
 @media (max-width: 899px) {
-  .wide {
+  /* Four words plus the language switch do not fit one 390px line, and the
+     words cannot shrink — they are set nowrap so a page name never breaks
+     mid-word. So the row is allowed to wrap instead of overflowing. */
+  .nav {
+    flex-wrap: wrap;
+    column-gap: 13px;
+    row-gap: 0;
+  }
+  .link {
+    padding-block: 12px 14px;
+    margin-block: 0;
+  }
+  .rule {
+    bottom: 10px;
+  }
+  /* The home link gives way on a phone: the wordmark beside it already leads
+     home, and without it the four pages fit on one line. */
+  .link[href="/"] {
     display: none;
-  }
-  .menuButton {
-    display: block;
-  }
-  .panel:not([hidden]) {
-    display: block;
-    grid-column: 1 / -1;
-    padding-bottom: var(--sp-1);
   }
 }

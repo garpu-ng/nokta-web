@@ -1,31 +1,52 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { DM_Sans, Syne } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import LanguageToggle from "@/components/LanguageToggle";
+import MotionToggle from "@/components/MotionToggle";
 import NavLinks from "@/components/NavLinks";
 import Wordmark from "@/components/Wordmark";
 import { getLocale, getT } from "@/lib/i18n";
+import { MOTION_INIT_SCRIPT } from "@/lib/motion";
 import { studioJsonLd } from "@/lib/jsonld";
 import { socialMetadata } from "@/lib/socialMeta";
 import styles from "./layout.module.css";
 
 /* Fonts are self-hosted at build time via next/font (GDPR: the browser never
-   talks to Google Fonts). Exposed as a CSS variable consumed by tokens.css.
+   talks to Google Fonts). Exposed as CSS variables consumed by tokens.css.
 
-   ONE face: Schibsted Grotesk (docs/style.md). Loaded as two static weights,
-   400 and 500, rather than the variable file, so nothing on the site can set
-   heavier than 500: a rule asking for 700 gets the 500 face (base.css turns
-   off synthetic bold). latin-ext carries Turkish; Japanese falls through to
-   the system face named in --font. Normal style only: nothing is set italic. */
-const schibsted = Schibsted_Grotesk({
-  weight: ["400", "500"],
-  style: ["normal"],
-  subsets: ["latin", "latin-ext"],
+   TWO faces, and that is the whole of it: DM Sans sets everything the reader
+   reads, Syne everything the sheet announces. Space Mono was the third — the
+   technical-annotation voice on every folio, spec line, count and caption —
+   and it is gone. A studio that draws buildings, books and prints does not
+   annotate them in a typewriter; the annotations keep their size, their
+   tracking and their case, and simply speak in the site's own voice. That is
+   also 2 static weights of a non-variable face no longer fetched. */
+const dmSans = DM_Sans({
+  // DM Sans is a variable font — no weight list needed; the variable woff2
+  // covers the full weight range.
+  //
+  // NORMAL ONLY. Italic is a separate 38.9KB file, it was being fetched on
+  // every cold load, and nothing on this site is ever set in it: no <em>, no
+  // <i>, no rule that computes font-style: italic anywhere in the repo. That
+  // was 30% of the site's whole font transfer spent on a face the browser
+  // never matched. Add "italic" back the day italic copy exists.
+  subsets: ["latin"],
   display: "swap",
-  variable: "--font-schibsted",
+  variable: "--font-dm-sans",
+});
+
+// Headline face used throughout the site, including the browser tabs.
+// Syne is a variable font (wght 400–800), so — like DM Sans above and unlike
+// the single-weight Righteous it replaced — no weight list is needed: the one
+// variable woff2 covers the 600 / 700 / 800 the display scale asks for.
+const syne = Syne({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-syne",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -56,15 +77,25 @@ export default async function RootLayout({
     // data-scroll-behavior="smooth" → Next disables smooth scrolling *during
     // route transitions* (so navigation lands cleanly at the top) while keeping
     // CSS smooth-scroll for in-page scrolling.
+    // suppressHydrationWarning on <html>: the inline script below may add
+    // data-motion="off" before React hydrates, which the server cannot know.
+    // It covers this element's own attributes only, not its children.
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={schibsted.variable}
+      className={`${dmSans.variable} ${syne.variable}`}
+      suppressHydrationWarning
     >
       {/* suppressHydrationWarning: browser extensions (e.g. asbplayer) inject
           attributes on <body> before React hydrates; this scopes the warning
           to <body> only and doesn't hide real mismatches elsewhere. */}
       <body suppressHydrationWarning>
+        {/* Restores the reader's motion switch (components/MotionToggle)
+            before anything paints, so a stopped page never starts moving for
+            a frame. Inline and first in <body>: a parser-blocking script this
+            small costs nothing, and no next/script strategy runs before the
+            first paint. Static string, no user data in it. */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
         {/* The sheet. Masthead, page and colophon are laid on one centred
             column capped at --content-max; past that the ink runs on to the
             edges of the screen, so a wide monitor shows a sheet on a ground
@@ -81,28 +112,43 @@ export default async function RootLayout({
           {t("aria.skip")}
         </a>
         <div className={styles.shell}>
-          {/* One row: the wordmark left, the four pages and the language
-              right. Under 900px the pages fold into one menu button. It
-              scrolls away with the page; nothing sticks. Impressum and
-              Datenschutz live in the footer. */}
+          {/* The header is the title block of a sheet, not an app bar: the
+              wordmark left, the four pages and the language right. It scrolls
+              away with the page — nothing sticks. No hairline underneath: the
+              page's own first edge (the hero, or the h1 block's rule) is the
+              trim line. Impressum and Datenschutz are not pages you navigate
+              to, they are pages you look up: they stay in the footer. */}
           <header className={styles.header}>
             <div className={styles.row}>
+              {/* The logo links home, and home is the work. */}
               <Link href="/" className={styles.brandWord} aria-label={t("aria.home")}>
+                {/* Drawn as a mask so it is exactly the paper the type is set
+                    in — see components/Wordmark.tsx. */}
                 <Wordmark className={styles.brandLogo} />
               </Link>
-              <NavLinks
-                navLabel={t("aria.mainNav")}
-                menuLabel={t("nav.menu")}
-                closeLabel={t("nav.close")}
-                languageLabel={t("aria.language")}
-                locale={locale}
-                items={[
-                  { href: "/arbeiten", label: t("nav.arbeiten") },
-                  { href: "/3d-visualisierung", label: t("nav.viz") },
-                  { href: "/studio", label: t("nav.studio") },
-                  { href: "/kontakt", label: t("nav.contact") },
-                ]}
-              />
+              <div className={styles.right}>
+                <NavLinks
+                  navLabel={t("aria.mainNav")}
+                  // The work comes before the studio: a reader who has just met
+                  // the wordmark wants to see what was made, not who made it.
+                  // The order is set once here, so every locale reads it the
+                  // same way round — and it is the order the colophon already
+                  // lists them in (components/Footer.tsx).
+                  items={[
+                    { href: "/", label: t("nav.home") },
+                    { href: "/arbeiten", label: t("nav.arbeiten") },
+                    { href: "/3d-visualisierung", label: t("nav.viz") },
+                    { href: "/studio", label: t("nav.studio") },
+                    { href: "/kontakt", label: t("nav.contact") },
+                  ]}
+                />
+                {/* The two switches that are about the reader, not the site,
+                    kept together so they wrap as one if the row runs out. */}
+                <div className={styles.tools}>
+                  <LanguageToggle current={locale} label={t("aria.language")} />
+                  <MotionToggle label={t("motion.label")} name={t("aria.motion")} />
+                </div>
+              </div>
             </div>
           </header>
 

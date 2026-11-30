@@ -1,10 +1,15 @@
-// The studio's three colours as literals, mirroring app/styles/tokens.css
-// (--ground, --text, --accent). Used where a colour has to be a literal value
+// The studio's three colours, in one place. Since the Kolonnade redesign the
+// page is always ink and the type is always paper, and the red is a mark (the
+// dot after the wordmark, a closing period, a folio) and, at most once per
+// page, a field.
+//
+// TypeScript-side mirror of the same three tokens in app/styles/tokens.css
+// (--paper / --ink / --accent). Used where a colour has to be a literal value
 // rather than a CSS variable: the generated OG cards (satori resolves no
-// custom properties), canvas drawing and inline SVG. Keep both in sync.
+// custom properties) and the inline SVG marks.
 
-export const PAPER = "#f3f1ec"; // --ground
-export const INK = "#1a1a18"; // --text
+export const PAPER = "#e9e0ce";
+export const INK = "#1a1a18";
 export const RED = "#b83636";
 
 /* ── The motto colours ────────────────────────────────────────────────

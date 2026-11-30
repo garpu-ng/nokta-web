@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { PageHead, Section, WorkStrip } from "@/components/sheet/Sheet";
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import DiscField from "@/components/nokta/DiscField";
+import PlateHead from "@/components/nokta/PlateHead";
+import { KIND_FIELD, PAPER } from "@/lib/colors";
 import { getLocale, getT } from "@/lib/i18n";
+import { getMediaSize } from "@/lib/mediaSizes";
 import { PRINTS } from "@/lib/prints";
 import { socialMetadata } from "@/lib/socialMeta";
+import styles from "./page.module.css";
 
-/* /shop: the line prints, four framed A1 sheets. They used to hang on
-   /arbeiten as a material of their own; here they are what they are, a
-   product, and /arbeiten lists them as prints that link here.
+/* The shop: the CAD line prints, on their own. They used to hang on the wall
+   at /arbeiten as a fifth material, which made a product read as studio work
+   and left no room for CAD as a service. Here they are what they are — four
+   framed sheets with a price — and /arbeiten keeps "cad" free for floor plans,
+   sections and site plans made to order. */
 
-   Head, then the four sheets in one row (they share one proportion, so they
-   come out one size), each with title, city, format and price. The price
-   is on this page and on each print's own page, nowhere else. */
+const PALETTE = [KIND_FIELD.cad, PAPER];
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -27,23 +34,49 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ShopPage() {
   const t = await getT();
+  const title = `${t("shop.heading")}.`;
 
   return (
-    <main>
-      <PageHead title={t("shop.heading")} lead={t("shop.intro")} />
+    <main className={styles.page}>
+      <PlateHead title={title}>
+        <DiscField palette={PALETTE} motto={title} />
+      </PlateHead>
 
-      <Section id="nk-shop-list" label={t("shop.listLabel")} fact={String(PRINTS.length)}>
-        <WorkStrip
-          perRow={4}
-          works={PRINTS.map((print) => ({
-            href: `/shop/${print.slug}`,
-            src: print.image,
-            alt: `${print.title}, ${t("line.altSuffix")}`,
-            title: print.title,
-            meta: `${print.subtitle} · A1 · ${print.price} €`,
-          }))}
-        />
-      </Section>
+      <section className={styles.head}>
+        <p className={styles.intro}>{t("shop.intro")}</p>
+      </section>
+
+      <ul className={styles.grid} aria-label={t("shop.listLabel")}>
+        {PRINTS.map((print, i) => {
+          const { width, height } = getMediaSize(print.image);
+          return (
+            <li key={print.slug}>
+              <Link href={`/shop/${print.slug}`} className={styles.card}>
+                <span
+                  className={styles.sheet}
+                  style={{ "--nk-ratio": `${width} / ${height}` } as CSSProperties}
+                >
+                  <Image
+                    src={print.image}
+                    alt={`${print.title}, ${t("line.altSuffix")}`}
+                    width={width}
+                    height={height}
+                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 45vw, 300px"
+                    preload={i === 0}
+                    className={styles.img}
+                  />
+                </span>
+                <span className={styles.caption}>
+                  <span className={styles.title}>{print.title}</span>
+                  <span className={styles.meta}>
+                    {print.subtitle} · A1 · {print.price} €
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </main>
   );
 }

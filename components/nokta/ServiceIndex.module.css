@@ -1,0 +1,144 @@
+/* The Leistungen register — paper, and the only paper on the site.
+
+   Because the field flips, every rule inside it flips with it: the hairlines
+   are ink at the same 22% the paper hairlines are on ink, and the type is
+   ink rather than paper. The accent is the one colour that does not change
+   sides — it reads on both. */
+
+.section {
+  background: var(--paper);
+  color: var(--ink);
+  /* Focus rings on paper are ink (base.css): the red was 4.43:1 here. */
+  --nk-focus: var(--ink);
+  padding: 72px var(--nk-gutter) 80px;
+}
+
+/* The register's own title bar, closed by the heavy rule that opens the
+   table underneath it. */
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.label {
+  margin: 0;
+  font-family: var(--headline-font);
+  font-size: clamp(30px, 3.2vw, 40px);
+  font-weight: 700;
+  /* The body's old fixed 20px leading used to be what set this title's box;
+     a unitless body leading would make it 60px tall, so it says so. */
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* Ink on the paper register: .6 lands at 4.16:1, which a small line cannot be
+   read at. .72 is 6.00:1 with the same held-back weight. */
+.note {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px 440px 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(26, 26, 24, 0.22);
+}
+
+/* Nudged down so the folio sits on the title's baseline rather than on its
+   cap height — the two are set at very different sizes. */
+/* See the note on the homepage's grids: without this the long compound
+   titles hold the register wider than the sheet. */
+.row > * {
+  min-width: 0;
+}
+
+.folio {
+  padding-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--accent-on-paper);
+  /* Four folios ruled down the register — tabular figures hold the column
+     the mono used to hold on its own. */
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin: 0;
+  /* "Architekturvisualisierung" is one word and wider than a narrow column.
+     Hyphenate it — <html lang> carries the locale, so the break lands where
+     German would break it — and keep the hard break as a last resort only. */
+  hyphens: auto;
+  overflow-wrap: break-word;
+  font-family: var(--headline-font);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  opacity: 0.78;
+  text-wrap: pretty;
+}
+
+/* The evidence line — a commission, cited. The note that used to stand here
+   claimed accent on paper was ~5.4:1 and let an 11px line take the colour on
+   that basis; it is 4.43:1, which is under AA. 5.4 is the manual slate, not
+   the red. Set in the tint cut for type on paper: 4.85:1, and at full
+   opacity at rest (Reveal ends on opacity 1). */
+.evidence {
+  margin: 12px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-on-paper);
+}
+
+/* ── Tablet ────────────────────────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .row {
+    grid-template-columns: 48px 300px 1fr;
+    gap: 24px;
+  }
+  .title {
+    font-size: 24px;
+  }
+}
+
+/* ── Phone: the register unstacks into folio + title, then the text ─── */
+@media (max-width: 899px) {
+  .section {
+    padding-block: 48px 56px;
+  }
+  .head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .row {
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    row-gap: 12px;
+  }
+  .row > div {
+    grid-column: 2 / 3;
+  }
+  .title {
+    grid-column: 2 / 3;
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,109 @@
+/* The wall — a 12-column sheet the works are pinned onto in their curated
+   order. Column widths come from each work's own span, so a rendering stands
+   wider than a print sheet without either one becoming a section. */
+
+/* ── Filter row: the kinds, as chips ────────────────────────────────
+   This was a segmented bar of black tabs, each label set in the motto colour
+   its branch used to wear. Those branches are gone and the bar's black is now
+   the page itself, so the row is restated in the vocabulary the /kontakt form
+   uses for the same job — and it is now literally the same object: the chip
+   itself is .nk-chip in app/styles/base.css, worn by both rows. All that is
+   left here is how they are laid out. One is always pressed: the wall stands
+   on a material, never on "all". */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+/* ── The grid ────────────────────────────────────────────────────────── */
+/* Tighter inside the wall than around it: the row gap is a hanging distance,
+   not a section break. (The curated lifts add their own slack on top.) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: start;
+  column-gap: clamp(1rem, 2vw, 1.5rem);
+  row-gap: clamp(2.25rem, 5.5svh, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  min-width: 0;
+}
+
+/* The sheets hang at varied heights — each work's curated lift (see
+   lib/works.ts) drops it below its row's baseline, so the wall reads as
+   hand-pinned rather than ruled. Desktop only; the phone column stays flush. */
+@media (min-width: 768px) {
+  .cell {
+    margin-top: var(--lift, 0rem);
+  }
+
+  /* A material is a ruled contact sheet: uniform two-up cards, no lifts. The
+     curated spans and lifts were drawn for the mixed wall — every work of the
+     five kinds in one running order — and the wall has stood on one material
+     at a time since "Alle" was dropped, so .aligned is now on every render
+     (see WorkWall.tsx) and this is what the wall looks like. The rules above
+     are what it would fall back to if a mixed view ever returns. */
+  .aligned .cell {
+    margin-top: 0;
+    grid-column: span 6;
+  }
+}
+
+/* Three-up from 1100px: the overview holds every work and the shop's prints,
+   and two-up made it a very long scroll. */
+@media (min-width: 1100px) {
+  .aligned .cell {
+    grid-column: span 4;
+  }
+}
+
+.span3 {
+  grid-column: span 3;
+}
+.span4 {
+  grid-column: span 4;
+}
+.span5 {
+  grid-column: span 5;
+}
+.span6 {
+  grid-column: span 6;
+}
+.span7 {
+  grid-column: span 7;
+}
+
+/* Filtered out, not unmounted: the image stays decoded and the wall snaps back
+   instantly when the filter is released. */
+.filteredOut {
+  display: none;
+}
+
+/* ── Phone: one column, spans ignored ────────────────────────────────── */
+@media (max-width: 767px) {
+  .span3,
+  .span4,
+  .span5,
+  .span6,
+  .span7 {
+    grid-column: span 12;
+  }
+
+  .grid {
+    row-gap: clamp(2.5rem, 6svh, 3.5rem);
+  }
+
+  /* The chips wrap. At 13px six of them are wider than a 320px sheet, and a
+     row that scrolls sideways with its scrollbar hidden leaves the last
+     chips undiscoverable; two short lines are the lesser cost. */
+  .filter {
+    gap: 8px;
+  }
+}

@@ -18,8 +18,8 @@ const ja: Record<string, string> = {
   "home.wall.label": "作品",
   "home.wall.aria": "すべての作品",
   "home.hero.eyebrow": "NRW州のデザインスタジオ",
-  "home.hero.title": "NRW州の建築設計事務所、デベロッパー、公共の発注者のための3Dビジュアライゼーション。",
-  "home.hero.sub": "エディトリアル、組版、CAD出力も手がけます。Kaan、Mert、Mohammedのスタジオです。",
+  "home.hero.title": "建築を、見えるかたちに。",
+  "home.hero.sub": "設計事務所、デベロッパー、個人のお客様、公共の発注者のための3Dビジュアライゼーション、エディトリアル、印刷。",
   "home.hero.ctaWork": "作品を見る",
   "home.hero.ctaContact": "問い合わせる",
   // ── Kolonnade: トップのヒーロー、導入、三つのサービス行 ─────────
@@ -46,7 +46,6 @@ const ja: Record<string, string> = {
   // 「自主プロジェクト」とだけ記され、受注作品と並んで立つ。
   "work.own": "自主プロジェクト",
   "work.back": "すべての作品",
-  "home.index.count": "{count}点",
   "work.kind.rendering": "レンダリング",
   "work.kind.cad": "CADプリント",
   "work.kind.editorial": "エディトリアル",
@@ -393,7 +392,6 @@ const ja: Record<string, string> = {
   // （components/Footer.tsx）。motto はルートのソーシャルカードの
   // キャプションにもなる（app/opengraph-image.tsx）。
   "footer.tag1": "NRW州のデザインスタジオ。",
-  "og.services": "NRW州の建築ビジュアライゼーション、エディトリアル、印刷",
   // The studio's line. One string, three places: the footer, the
   // generated social card, and the homepage plate it is knocked into.
   "studio.motto": "点から線を経て形へ。",
@@ -418,10 +416,8 @@ const ja: Record<string, string> = {
   "nav.home": "ホーム",
   "nav.studio": "スタジオ",
   "nav.arbeiten": "作品",
-  "nav.viz": "サービス",
+  "nav.viz": "ビジュアライゼーション",
   "nav.contact": "お問い合わせ",
-  "nav.menu": "メニュー",
-  "nav.close": "閉じる",
   "aria.home": "nokta、ホーム",
   "aria.skip": "本文へスキップ",
   "aria.punkt": "点",
@@ -541,7 +537,7 @@ const ja: Record<string, string> = {
   "meta.impressum.title": "運営者情報 · nokta",
   "meta.impressum.desc": "NRW州のデザインスタジオ nokta の運営者情報：DDG第5条に基づく事業者情報。",
   "impressum.heading": "運営者情報",
-  "impressum.basis": "DDG第5条に基づく表示",
+  "impressum.basis": "DDG第5条およびMStV第18条第2項に基づく表示",
   "impressum.country": "ドイツ",
   "impressum.contact.label": "連絡先",
   "impressum.contact.email": "メール：",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DetailHead } from "@/components/sheet/Sheet";
+import ProjectHeader from "@/components/ProjectHeader";
 import PrintPassport from "@/components/shop/PrintPassport";
 import { getLocale, getT } from "@/lib/i18n";
 import { getMediaSize } from "@/lib/mediaSizes";
@@ -55,11 +55,12 @@ export default async function ShopPrintPage({ params }: Props) {
   const t = await getT();
 
   return (
-    <main>
-      <DetailHead
-        back={{ href: "/shop", label: t("shop.back") }}
+    <main style={{ paddingBottom: "clamp(4rem, 9svh, 6rem)" }}>
+      <ProjectHeader
         title={print.title}
         anno={`${print.subtitle} · A1 · ${print.price} €`}
+        backHref="/shop"
+        backLabel={t("shop.back")}
       />
       <PrintPassport print={print} t={t} />
     </main>

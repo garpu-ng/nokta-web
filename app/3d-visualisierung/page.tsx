@@ -1,23 +1,34 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import { Closing, PageHead, Rows, Section, WorkStrip } from "@/components/sheet/Sheet";
+import Reveal from "@/components/Reveal";
+import DiscField from "@/components/nokta/DiscField";
+import PlateHead from "@/components/nokta/PlateHead";
+import SectionRule from "@/components/nokta/SectionRule";
 import { annotationLine, workAnnotation } from "@/components/work/WorkAnno";
+import { KIND_FIELD } from "@/lib/colors";
 import { getLocale, getT } from "@/lib/i18n";
 import { faqPageJsonLd, serviceJsonLd } from "@/lib/jsonld";
 import { thumbAlt } from "@/lib/alt";
+import { getMediaSize } from "@/lib/mediaSizes";
 import { socialMetadata } from "@/lib/socialMeta";
 import { WORKS } from "@/lib/works";
+import styles from "./page.module.css";
 
 /* /3d-visualisierung: the one page that states the visualisation service in
-   words, so a search for "3D-Visualisierung NRW" has a page that answers it.
-   Behind "Leistungen" in the header.
+   words. The wall shows the renderings; this page says what they are, who they
+   are for, how a job runs and what it costs to ask. It exists so a search for
+   "3D-Visualisierung NRW" has a page that answers it.
 
-   Head, every rendering, what the service covers, what it is for, how a job
-   runs, the questions people ask (also as FAQPage JSON-LD), the inquiry.
-   No prices, no delivery times and no tools are named. */
+   Same register as every other page: say what it is. No prices, no delivery
+   times and no tools are named, because none of them are fixed. */
 
 const PATH = "/3d-visualisierung";
-const CTA = "/kontakt?kind=visualisierung";
+
+/* The archviz colour alone: this page is one material. Module scope so the
+   plate gets one array reference for the life of the page. */
+const PALETTE = [KIND_FIELD.rendering];
 
 const USES = [0, 1, 2];
 const STEPS = [0, 1, 2, 3];
@@ -40,14 +51,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function VisualisierungPage() {
   const t = await getT();
   const locale = await getLocale();
+  const title = `${t("viz.heading")}.`;
+  const renderings = WORKS.filter((w) => w.kind === "rendering");
   const faq = FAQ.map((i) => ({ q: t(`viz.faq.${i}.q`), a: t(`viz.faq.${i}.a`) }));
-  const renderings = WORKS.filter((w) => w.kind === "rendering").map((work) => ({
-    href: `/arbeiten/${work.slug}`,
-    src: work.thumb,
-    alt: thumbAlt(work, t),
-    title: work.title,
-    meta: annotationLine(workAnnotation(work, t)),
-  }));
 
   return (
     <main>
@@ -62,54 +68,104 @@ export default async function VisualisierungPage() {
       />
       <JsonLd data={faqPageJsonLd(PATH, faq, locale)} />
 
-      <PageHead
-        title={t("viz.heading")}
-        lead={t("viz.claim")}
-        body={t("viz.lead")}
-        action={{ href: CTA, label: t("viz.cta.button") }}
-      />
+      <PlateHead title={title}>
+        <DiscField palette={PALETTE} motto={title} />
+      </PlateHead>
 
-      <Section
-        id="nk-viz-work"
-        label={t("viz.work.label")}
-        fact={String(renderings.length)}
-      >
-        <WorkStrip works={renderings} />
-      </Section>
+      {/* ── Opening: what it is, for whom ─────────────────────────────── */}
+      <section className={styles.opening}>
+        <p className={styles.claim}>{t("viz.claim")}</p>
+        <div className={styles.openingText}>
+          <p className={styles.body}>{t("viz.lead")}</p>
+          <ul className={styles.services} aria-label={t("viz.services.label")}>
+            {SERVICES.map((i) => (
+              <li key={i}>{t(`viz.svc.${i}`)}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <Section id="nk-viz-svc" label={t("viz.services.label")}>
-        <Rows rows={SERVICES.map((i) => ({ title: t(`viz.svc.${i}`) }))} />
-      </Section>
+      {/* ── Wofür ────────────────────────────────────────────────────── */}
+      <section className={styles.section} aria-labelledby="nk-viz-use">
+        <SectionRule id="nk-viz-use" label={t("viz.use.label")} />
+        <div className={styles.uses}>
+          {USES.map((i) => (
+            <Reveal key={i} className={styles.use} delay={i * 90}>
+              <h3 className={styles.itemTitle}>{t(`viz.use.${i}.title`)}</h3>
+              <p className={styles.itemText}>{t(`viz.use.${i}.text`)}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
-      <Section id="nk-viz-use" label={t("viz.use.label")} near>
-        <Rows
-          rows={USES.map((i) => ({
-            title: t(`viz.use.${i}.title`),
-            text: t(`viz.use.${i}.text`),
-          }))}
-        />
-      </Section>
+      {/* ── The renderings, each with its own line ─────────────────────── */}
+      <section className={styles.section} aria-labelledby="nk-viz-work">
+        <SectionRule id="nk-viz-work" label={t("viz.work.label")} />
+        <ul className={styles.works}>
+          {renderings.map((work, i) => {
+            const { width, height } = getMediaSize(work.thumb);
+            const anno = workAnnotation(work, t);
+            return (
+              <Reveal as="li" key={work.slug} className={styles.work} delay={(i % 3) * 90}>
+                <Link href={`/arbeiten/${work.slug}`} className={styles.workLink}>
+                  <span className={styles.workFrame}>
+                    <Image
+                      src={work.thumb}
+                      alt={thumbAlt(work, t)}
+                      width={width}
+                      height={height}
+                      sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1199px) 45vw, 460px"
+                      className={styles.workImg}
+                    />
+                  </span>
+                  <span className={styles.workTitle}>{work.title}</span>
+                  <span className={styles.workAnno}>
+                    {annotationLine(anno)}
+                  </span>
+                  <span className={styles.workText}>{t(`projects.desc.${work.slug}`)}</span>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </ul>
+      </section>
 
-      <Section id="nk-viz-steps" label={t("viz.steps.label")} near>
-        <Rows
-          ordered
-          rows={STEPS.map((i) => ({
-            mark: String(i + 1).padStart(2, "0"),
-            title: t(`viz.step.${i}.title`),
-            text: t(`viz.step.${i}.text`),
-          }))}
-        />
-      </Section>
+      {/* ── Ablauf: a real sequence, so it is numbered ─────────────────── */}
+      <section className={styles.section} aria-labelledby="nk-viz-steps">
+        <SectionRule id="nk-viz-steps" label={t("viz.steps.label")} />
+        <ol className={styles.steps}>
+          {STEPS.map((i) => (
+            <li key={i} className={styles.step}>
+              <span className={styles.stepNo} aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className={styles.itemTitle}>{t(`viz.step.${i}.title`)}</h3>
+              <p className={styles.itemText}>{t(`viz.step.${i}.text`)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <Section id="nk-viz-faq" label={t("viz.faq.label")} near>
-        <Rows rows={faq.map(({ q, a }) => ({ title: q, text: a }))} />
-      </Section>
+      {/* ── Häufige Fragen ─────────────────────────────────────────────── */}
+      <section className={styles.section} aria-labelledby="nk-viz-faq">
+        <SectionRule id="nk-viz-faq" label={t("viz.faq.label")} />
+        <div className={styles.faq}>
+          {FAQ.map((i) => (
+            <div key={i} className={styles.faqItem}>
+              <h3 className={styles.itemTitle}>{t(`viz.faq.${i}.q`)}</h3>
+              <p className={styles.itemText}>{t(`viz.faq.${i}.a`)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <Closing
-        id="nk-viz-cta"
-        title={t("viz.cta.text")}
-        action={{ href: CTA, label: t("viz.cta.button") }}
-      />
+      {/* ── CTA: the inquiry opens with visualisation already chosen ───── */}
+      <section className={styles.cta}>
+        <p className={styles.ctaText}>{t("viz.cta.text")}</p>
+        <Link href="/kontakt?kind=visualisierung" className={styles.ctaFill}>
+          {t("viz.cta.button")}
+        </Link>
+      </section>
     </main>
   );
 }

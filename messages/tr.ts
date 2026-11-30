@@ -18,8 +18,8 @@ const tr: Record<string, string> = {
   "home.wall.label": "işler",
   "home.wall.aria": "Tüm işler",
   "home.hero.eyebrow": "NRW’den tasarım stüdyosu",
-  "home.hero.title": "NRW’deki mimarlık ofisleri, proje geliştiriciler ve kamu kurumları için 3B görselleştirme.",
-  "home.hero.sub": "Ayrıca editoryal tasarım, dizgi ve CAD baskı. Kaan, Mert ve Mohammed’in stüdyosu.",
+  "home.hero.title": "Mimariyi görünür kılıyoruz.",
+  "home.hero.sub": "Mimarlık ofisleri, proje geliştiriciler, bireysel müşteriler ve kamu işverenleri için 3B görselleştirme, editoryal ve baskı.",
   "home.hero.ctaWork": "İşleri görün",
   "home.hero.ctaContact": "Proje talebi gönderin",
   // ── Kolonnade: ana sayfa hero, giriş, üç hizmet satırı ────────────
@@ -46,7 +46,6 @@ const tr: Record<string, string> = {
   // "Kendi projemiz" diye künyelenir ve siparişlerin yanında öylece durur.
   "work.own": "Kendi projemiz",
   "work.back": "Tüm işler",
-  "home.index.count": "{count} iş",
   "work.kind.rendering": "Render",
   "work.kind.cad": "CAD baskı",
   "work.kind.editorial": "Editoryal",
@@ -328,7 +327,7 @@ const tr: Record<string, string> = {
   "viz.faq.3.a": "Evet. Görsellerimizin yaklaşık yarısı iç mekân gösteriyor, bir oturma odasından bir bisiklet istasyonunun atölyesine kadar.",
   "viz.cta.text": "Bir proje mi planlıyorsunuz ve görsellerine mi ihtiyacınız var?",
   "viz.cta.button": "Görselleştirme talep edin",
-  "footer.link.viz": "3B görselleştirme",
+  "footer.link.viz": "3b görselleştirme",
 
   // Proje görsellerinin alternatif metinleri, proje ve görsel numarasına göre (1'den).
   "projects.alt.sanktgores.1": "Açık renk tuğlalı evin köşesi: yuvarlak pencere ve kemerli ahşap pencereler, önde ağaç dalları",
@@ -381,19 +380,18 @@ const tr: Record<string, string> = {
 
   // ── Alt bilgi ─────────────────────────────────────────────────────
   "footer.tag1": "NRW’den tasarım stüdyosu.",
-  "og.services": "NRW’den mimari görselleştirme, editoryal ve baskı",
   // The studio's line. One string, three places: the footer, the
   // generated social card, and the homepage plate it is knocked into.
   "studio.motto": "Noktadan çizgiye, çizgiden forma.",
   "footer.col.seiten": "Sayfalar",
   "footer.col.rechtliches": "Yasal",
   "footer.col.social": "Sosyal",
-  "footer.link.arbeiten": "İşler",
-  "footer.link.studio": "Stüdyo",
-  "footer.link.shop": "Mağaza",
-  "footer.link.kontakt": "İletişim",
-  "footer.link.impressum": "Künye",
-  "footer.link.datenschutz": "Gizlilik",
+  "footer.link.arbeiten": "işler",
+  "footer.link.studio": "stüdyo",
+  "footer.link.shop": "mağaza",
+  "footer.link.kontakt": "iletişim",
+  "footer.link.impressum": "künye",
+  "footer.link.datenschutz": "gizlilik",
   "footer.disciplines": "Görselleştirme · Editoryal · Baskı · CAD",
 
   // ── 404 / bulunamadı ──────────────────────────────────────────────
@@ -404,12 +402,10 @@ const tr: Record<string, string> = {
 
   // ── Başlık gezinme / aria ─────────────────────────────────────────
   "nav.home": "ana sayfa.",
-  "nav.studio": "Stüdyo",
-  "nav.arbeiten": "İşler",
-  "nav.viz": "Hizmetler",
-  "nav.contact": "İletişim",
-  "nav.menu": "Menü",
-  "nav.close": "Kapat",
+  "nav.studio": "stüdyo.",
+  "nav.arbeiten": "işler.",
+  "nav.viz": "görselleştirme.",
+  "nav.contact": "iletişim.",
   "aria.home": "nokta, ana sayfa",
   "aria.skip": "İçeriğe geç",
   "aria.punkt": "Nokta",
@@ -423,9 +419,9 @@ const tr: Record<string, string> = {
   "home.hero.forInst": "Kurumlar için",
   "home.hero.forAria": "Müşteriler için sayfalar",
   "home.hero.picture": "Stüdyonun bir görselleştirmesinden noktalarla oluşturulmuş raster görüntü: brüt beton cepheli ve üst üste balkonlu bir konut ve ticaret binası olan Beat Building'in sokak cephesi.",
-  "footer.link.bt": "Proje geliştiriciler için",
-  "footer.link.arch": "Mimarlık ofisleri için",
-  "footer.link.inst": "Kurumlar için",
+  "footer.link.bt": "proje geliştiriciler için",
+  "footer.link.arch": "mimarlık ofisleri için",
+  "footer.link.inst": "kurumlar için",
 
   "bt.needs.label": "İhtiyacımız olanlar",
   "bt.needs.text": "Başlamak için kat planları, görünüşler ve kesitler yeterlidir. Diğer her şey yardımcı olur ama şart değildir. Süreniz kısıtlıysa önceden söyleyin, mümkün olup olmadığını size söyleriz.",
@@ -529,7 +525,7 @@ const tr: Record<string, string> = {
   "meta.impressum.title": "Künye · nokta",
   "meta.impressum.desc": "NRW’den tasarım stüdyosu nokta’nın künyesi: § 5 DDG uyarınca hizmet sağlayıcı bilgileri.",
   "impressum.heading": "Künye",
-  "impressum.basis": "§ 5 DDG uyarınca bilgiler",
+  "impressum.basis": "§ 5 DDG ve § 18 (2) MStV uyarınca bilgiler",
   "impressum.country": "Almanya",
   "impressum.contact.label": "İletişim",
   "impressum.contact.email": "E-posta:",

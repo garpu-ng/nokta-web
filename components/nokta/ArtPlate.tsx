@@ -16,7 +16,7 @@ export default async function ArtPlate() {
   const { width, height } = getMediaSize(SRC);
 
   return (
-    <section className={styles.plate}>
+    <section className={`${styles.plate} nk-grain`}>
       <div className={styles.inner}>
         <header className={styles.head}>
           <p className={`nk-caption ${styles.kicker}`}>{t("point.plate.kicker")}</p>

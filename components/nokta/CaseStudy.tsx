@@ -33,7 +33,7 @@ export default async function CaseStudy() {
   const t = await getT();
 
   return (
-    <section className={styles.case}>
+    <section className={`${styles.case} nk-grain`}>
       <div className={styles.inner}>
         <header className={styles.head}>
           <p className={`nk-caption ${styles.kicker}`}>{t("point.case.kicker")}</p>

@@ -1,26 +1,63 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { PageHead, Section, WorkIndex, WorkPlates, type ListedWork } from "@/components/sheet/Sheet";
-import { listedPrint, listedWork } from "@/components/work/listed";
+import Reveal from "@/components/Reveal";
+import DiscField from "@/components/nokta/DiscField";
+import KindMark, { type DoorKind } from "@/components/nokta/KindMark";
+import PlateHead from "@/components/nokta/PlateHead";
+import { toWallItem, type WallItem } from "@/components/work/WorkCard";
+import WorkWall, { type WallFilter } from "@/components/work/WorkWall";
+import { KIND_FIELD } from "@/lib/colors";
 import { getLocale, getT } from "@/lib/i18n";
-import { PRINTS } from "@/lib/prints";
+import { getMediaSize } from "@/lib/mediaSizes";
+import { PRINTS, type Print } from "@/lib/prints";
 import { socialMetadata } from "@/lib/socialMeta";
 import { WORKS, isWorkKind, type Work, type WorkKind } from "@/lib/works";
 import styles from "./page.module.css";
 
-/* /arbeiten: every work, twice. First as an index, one line each, so the
-   whole body of work can be read in one screen. Then each work at size,
-   one under another, with the same caption its own page carries.
+/* /arbeiten: the overview, and the page a first mail to a developer or an
+   architecture office lands on.
 
-   Architecture leads: the six renderings in a fixed order, then the other
-   work in the order lib/works.ts keeps, then the shop prints.
+   The masthead is the turning-disc plate, as it was: PlateHead draws the
+   title out of the discs and keeps that title as the page's h1. Under it,
+   one short line on what hangs here and the address, so writing to the
+   studio does not mean scrolling to the colophon.
 
-   ?kind= narrows both to one material, on the server: the filter is a row
-   of links, so it works without JavaScript and every view has its own URL.
-   A missing or unknown kind shows everything. */
+   Then the wall. Architecture leads: the six renderings, in a fixed order,
+   then the other work in the order lib/works.ts already keeps, then the shop
+   prints. Detail pages still step through WORKS, which alternates kinds on
+   purpose. This page does not. The order is the same on every visit.
 
+   The two doors (visualisation, editorial) come after the wall. They are the
+   way into one material in words; they are not the first thing a reader sees.
+
+   ?kind= still narrows the wall on the server (a link can land on its own
+   material). A missing or unknown kind opens on "Alle" rather than 404ing.
+
+   NOTE: this route previously answered with a 308 permanentRedirect to "/".
+   Browsers cache permanent redirects hard, so a reader who hit /arbeiten
+   before that change may keep landing on the homepage until they clear it.
+
+   The route stays dynamic because the root layout reads the locale cookie.
+   Nothing on this page calls connection() or Math.random(). */
+
+/* The three door colours, handed to the plate in the masthead. Module scope so
+   it is given one array reference for the life of the page. */
+const PLATE_COLOURS = [KIND_FIELD.rendering, KIND_FIELD.editorial, KIND_FIELD.cad];
+
+/* The chips, in a fixed order: a row that re-sorted itself would be one more
+   thing to read. Kinds with nothing on the wall are left out. */
 const KIND_ORDER: WorkKind[] = ["rendering", "editorial", "study", "cad", "manual"];
 
+/* The two doors below the wall. */
+const DOORS: { kind: DoorKind; href: string; key: string }[] = [
+  { kind: "rendering", href: "/3d-visualisierung", key: "arbeiten.door.viz" },
+  { kind: "editorial", href: "/arbeiten/abschlussbericht-ki-kommission", key: "arbeiten.door.editorial" },
+];
+
+/* Renderings first, strongest projects leading. The rest keep the relative
+   order they have in WORKS, so editorial and the studies follow the
+   architecture instead of interrupting it. */
 const RENDERING_FIRST = [
   "sanktgores",
   "beatbuilding",
@@ -54,57 +91,108 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** A shop print as a card on the wall. It leads to its page in the shop, and
+    its annotation reads CAD-Druck · city · Shop: the building's year is not
+    the print's, and the price stays on the print's own page. */
+function printToWallItem(print: Print, t: (key: string) => string): WallItem {
+  const { width, height } = getMediaSize(print.image);
+  return {
+    slug: `shop-${print.slug}`,
+    href: `/shop/${print.slug}`,
+    title: print.title,
+    kind: "cad",
+    thumb: print.image,
+    alt: `${print.title}, ${t("line.altSuffix")}`,
+    width,
+    height,
+    span: 6,
+    lift: 0,
+    anno: { kind: t("work.kind.cad"), year: print.subtitle, client: t("arbeiten.shopLabel") },
+  };
+}
+
+/** The first rendering is what a phone paints. Its master thumbnail is a
+    1125px JPEG; the card only needs a 640px frame, already encoded, so the
+    image optimiser does not build a second, larger file on the way out. */
+function leadThumb(item: WallItem): WallItem {
+  if (item.slug !== "sanktgores") return item;
+  return {
+    ...item,
+    thumb: "/projects/sanktgores/wall.webp",
+    width: 640,
+    height: 853,
+    unoptimized: true,
+  };
+}
+
 export default async function ArbeitenPage({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const [t, params] = await Promise.all([getT(), searchParams]);
-
-  const all: { kind: WorkKind; item: ListedWork }[] = [
-    ...orderedWorks().map((work) => ({ kind: work.kind, item: listedWork(work, t) })),
-    ...PRINTS.map((print) => ({ kind: "cad" as WorkKind, item: listedPrint(print, t) })),
-  ];
-  const kinds = KIND_ORDER.filter((kind) => all.some((w) => w.kind === kind));
   const requested = params.kind;
-  const current = isWorkKind(requested) && kinds.includes(requested) ? requested : undefined;
-  const shown = all.filter((w) => !current || w.kind === current).map((w) => w.item);
-  const count = t("home.index.count").replace("{count}", String(shown.length));
+
+  // Every string the wall shows is translated here: WorkWall is a client
+  // component and never reaches for a dictionary itself.
+  const items = [
+    ...orderedWorks().map((work) => toWallItem(work, t)),
+    ...PRINTS.map((print) => printToWallItem(print, t)),
+  ].map(leadThumb);
+  const kinds = KIND_ORDER.filter((kind) => items.some((item) => item.kind === kind)).map(
+    (kind) => ({ kind, label: t(`work.kind.${kind}`) }),
+  );
+
+  const initialKind: WallFilter =
+    isWorkKind(requested) && kinds.some((k) => k.kind === requested) ? requested : "all";
+
+  const title = `${t("home.wall.label")}.`;
 
   return (
-    <main>
-      <PageHead title={t("home.wall.label")} lead={t("arbeiten.intro")} />
+    <main className={`${styles.page} nk-flat`}>
+      <PlateHead title={title}>
+        <DiscField palette={PLATE_COLOURS} motto={title} />
+      </PlateHead>
 
-      <nav className={styles.filter} aria-label={t("home.wall.aria")}>
-        <Link
-          href="/arbeiten"
-          className={styles.filterLink}
-          aria-current={current ? undefined : "page"}
-          scroll={false}
-        >
-          {t("arbeiten.filter.all")} <span className={styles.n}>{all.length}</span>
-        </Link>
-        {kinds.map((kind) => (
-          <Link
-            key={kind}
-            href={`/arbeiten?kind=${kind}`}
-            className={styles.filterLink}
-            aria-current={current === kind ? "page" : undefined}
-            scroll={false}
-          >
-            {t(`work.kind.${kind}`)}{" "}
-            <span className={styles.n}>{all.filter((w) => w.kind === kind).length}</span>
+      <header className={styles.mast}>
+        <p className={styles.introText}>{t("arbeiten.intro")}</p>
+        <p className={styles.contact}>
+          <a className={styles.mail} href="mailto:hallo@nokta-studio.de">
+            hallo@nokta-studio.de
+          </a>
+          <Link className={styles.form} href="/kontakt">
+            {t("arbeiten.contact.form")}
           </Link>
+        </p>
+      </header>
+
+      <WorkWall
+        items={items}
+        kinds={kinds}
+        listLabel={t("home.wall.aria")}
+        initialKind={initialKind}
+        allLabel={t("arbeiten.filter.all")}
+        wallClassName={styles.wall}
+      />
+
+      <nav className={styles.doors} aria-label={t("arbeiten.doors.aria")}>
+        {DOORS.map(({ kind, href, key }, i) => (
+          <Reveal key={kind} delay={i * 90} className={styles.doorCell}>
+            <Link
+              href={href}
+              // nk-door is a global hook: KindMark keys its hover state off it.
+              className={`${styles.door} nk-door`}
+              style={{ "--nk-field": KIND_FIELD[kind] } as CSSProperties}
+            >
+              <span className={styles.doorMark}>
+                <KindMark kind={kind} />
+              </span>
+              <span className={styles.doorTitle}>{t(`${key}.title`)}</span>
+              <span className={styles.doorText}>{t(`${key}.text`)}</span>
+            </Link>
+          </Reveal>
         ))}
       </nav>
-
-      <Section id="nk-arbeiten-index" label={t("work.back")} fact={count} near>
-        <WorkIndex works={shown} labelledBy="nk-arbeiten-index" />
-      </Section>
-
-      <Section id="nk-arbeiten-plates" label={t("home.wall.label")}>
-        <WorkPlates works={shown} />
-      </Section>
     </main>
   );
 }

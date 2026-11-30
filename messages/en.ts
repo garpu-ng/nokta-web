@@ -23,8 +23,8 @@ const en: Record<string, string> = {
   "home.wall.label": "Work",
   "home.wall.aria": "All work",
   "home.hero.eyebrow": "Design studio from NRW",
-  "home.hero.title": "3D visualisations for architecture firms, developers and public clients in NRW.",
-  "home.hero.sub": "Also editorial design, typesetting and CAD prints. A studio of Kaan, Mert and Mohammed.",
+  "home.hero.title": "We make architecture visible.",
+  "home.hero.sub": "3D visualisation, editorial and print for architecture practices, developers, private clients and public bodies.",
   "home.hero.ctaWork": "See the work",
   "home.hero.ctaContact": "Send an enquiry",
   // ── Kolonnade: homepage hero, intro, the three service rows ───────
@@ -51,7 +51,6 @@ const en: Record<string, string> = {
   // annotated "Self-initiated" and stands beside the commissions, unexplained.
   "work.own": "Self-initiated",
   "work.back": "All work",
-  "home.index.count": "{count} works",
   "work.kind.rendering": "Rendering",
   "work.kind.cad": "CAD print",
   "work.kind.editorial": "Editorial",
@@ -336,7 +335,7 @@ const en: Record<string, string> = {
   "viz.faq.3.a": "Yes. About half of our images show interiors, from a living room to the workshop of a bicycle station.",
   "viz.cta.text": "Planning a project and need images of it?",
   "viz.cta.button": "Request a visualisation",
-  "footer.link.viz": "3D visualisation",
+  "footer.link.viz": "3d visualisation",
 
   // Alt text for each project image, by project and image number (from 1).
   "projects.alt.sanktgores.1": "Corner of the pale-brick house with a round window and arched timber windows, branches in the foreground",
@@ -392,19 +391,18 @@ const en: Record<string, string> = {
   // (components/Footer.tsx); the motto is also the root social card caption
   // (app/opengraph-image.tsx, lowercased).
   "footer.tag1": "Design studio from NRW.",
-  "og.services": "Architectural visualisation, editorial and print from NRW",
   // The studio's line. One string, three places: the footer, the
   // generated social card, and the homepage plate it is knocked into.
   "studio.motto": "From the dot by way of the line to the form.",
   "footer.col.seiten": "Pages",
   "footer.col.rechtliches": "Legal",
   "footer.col.social": "Social",
-  "footer.link.arbeiten": "Work",
-  "footer.link.studio": "Studio",
-  "footer.link.shop": "Shop",
-  "footer.link.kontakt": "Contact",
-  "footer.link.impressum": "Imprint",
-  "footer.link.datenschutz": "Privacy",
+  "footer.link.arbeiten": "work",
+  "footer.link.studio": "studio",
+  "footer.link.shop": "shop",
+  "footer.link.kontakt": "contact",
+  "footer.link.impressum": "imprint",
+  "footer.link.datenschutz": "privacy",
   "footer.disciplines": "Visualisation · Editorial · Print · CAD",
 
   // ── 404 / not-found ───────────────────────────────────────────────
@@ -415,12 +413,10 @@ const en: Record<string, string> = {
 
   // ── Header nav / aria ─────────────────────────────────────────────
   "nav.home": "home.",
-  "nav.studio": "Studio",
-  "nav.arbeiten": "Work",
-  "nav.viz": "Services",
-  "nav.contact": "Contact",
-  "nav.menu": "Menu",
-  "nav.close": "Close",
+  "nav.studio": "studio.",
+  "nav.arbeiten": "work.",
+  "nav.viz": "visualisation.",
+  "nav.contact": "contact.",
   "aria.home": "nokta, home",
   "aria.skip": "Skip to content",
   "aria.punkt": "The dot",
@@ -434,9 +430,9 @@ const en: Record<string, string> = {
   "home.hero.forInst": "For institutions",
   "home.hero.forAria": "Pages for clients",
   "home.hero.picture": "A halftone of dots after one of the studio's renderings: the street front of Beat Building, a residential and commercial building with an exposed concrete facade and stacked balconies.",
-  "footer.link.bt": "For developers",
-  "footer.link.arch": "For architects",
-  "footer.link.inst": "For institutions",
+  "footer.link.bt": "for developers",
+  "footer.link.arch": "for architects",
+  "footer.link.inst": "for institutions",
 
   "bt.needs.label": "What we need",
   "bt.needs.text": "Floor plans, elevations and sections are enough to start. Anything else helps but is not required. If your date is close, tell us beforehand and we will tell you whether it works.",
@@ -541,7 +537,7 @@ const en: Record<string, string> = {
   "meta.impressum.title": "Imprint · nokta",
   "meta.impressum.desc": "Imprint of nokta, design studio from NRW: provider identification under § 5 DDG.",
   "impressum.heading": "Imprint",
-  "impressum.basis": "Information pursuant to § 5 DDG",
+  "impressum.basis": "Information pursuant to § 5 DDG and § 18(2) MStV",
   "impressum.country": "Germany",
   "impressum.contact.label": "Contact",
   "impressum.contact.email": "Email:",

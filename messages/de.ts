@@ -26,8 +26,8 @@ const de: Record<string, string> = {
   "home.wall.label": "Arbeiten",
   "home.wall.aria": "Alle Arbeiten",
   "home.hero.eyebrow": "Designstudio aus NRW",
-  "home.hero.title": "3D-Visualisierungen für Architekturbüros, Bauträger und öffentliche Auftraggeber in NRW.",
-  "home.hero.sub": "Außerdem Editorial, Satz und CAD-Druck. Studio von Kaan, Mert und Mohammed.",
+  "home.hero.title": "Wir machen Architektur sichtbar.",
+  "home.hero.sub": "3D-Visualisierung, Editorial und Druck für Architekturbüros, Bauträger, private Bauherren und öffentliche Auftraggeber.",
   "home.hero.ctaWork": "Arbeiten ansehen",
   "home.hero.ctaContact": "Projekt anfragen",
   // ── Kolonnade: homepage hero, intro, the three service rows ───────
@@ -56,7 +56,6 @@ const de: Record<string, string> = {
   // annotated "Eigenprojekt" and stands beside the commissions, unexplained.
   "work.own": "Eigenprojekt",
   "work.back": "Alle Arbeiten",
-  "home.index.count": "{count} Arbeiten",
   "work.kind.rendering": "Rendering",
   "work.kind.cad": "CAD-Druck",
   "work.kind.editorial": "Editorial",
@@ -347,7 +346,7 @@ const de: Record<string, string> = {
   "viz.faq.3.a": "Ja. Etwa die Hälfte unserer Bilder zeigt Innenräume, vom Wohnzimmer bis zur Werkstatt einer Fahrradstation.",
   "viz.cta.text": "Sie planen ein Projekt und brauchen Bilder davon?",
   "viz.cta.button": "Visualisierung anfragen",
-  "footer.link.viz": "3D-Visualisierung",
+  "footer.link.viz": "3d-visualisierung",
 
   // Bildtexte der Projektbilder, je Projekt und Bildnummer (ab 1).
   "projects.alt.sanktgores.1": "Ecke des Hauses aus hellem Ziegel mit rundem Fenster und Holzfenstern mit Rundbögen, Äste im Vordergrund",
@@ -411,12 +410,12 @@ const de: Record<string, string> = {
   "footer.col.seiten": "Seiten",
   "footer.col.rechtliches": "Rechtliches",
   "footer.col.social": "Social",
-  "footer.link.arbeiten": "Arbeiten",
-  "footer.link.studio": "Studio",
-  "footer.link.shop": "Shop",
-  "footer.link.kontakt": "Kontakt",
-  "footer.link.impressum": "Impressum",
-  "footer.link.datenschutz": "Datenschutz",
+  "footer.link.arbeiten": "arbeiten",
+  "footer.link.studio": "studio",
+  "footer.link.shop": "shop",
+  "footer.link.kontakt": "kontakt",
+  "footer.link.impressum": "impressum",
+  "footer.link.datenschutz": "datenschutz",
   "footer.disciplines": "Visualisierung · Editorial · Druck · CAD",
 
   // ── 404 / not-found ───────────────────────────────────────────────
@@ -427,12 +426,10 @@ const de: Record<string, string> = {
 
   // ── Header nav / aria ─────────────────────────────────────────────
   "nav.home": "start.",
-  "nav.studio": "Studio",
-  "nav.arbeiten": "Arbeiten",
-  "nav.viz": "Leistungen",
-  "nav.contact": "Kontakt",
-  "nav.menu": "Menü",
-  "nav.close": "Schließen",
+  "nav.studio": "studio.",
+  "nav.arbeiten": "arbeiten.",
+  "nav.viz": "visualisierung.",
+  "nav.contact": "kontakt.",
   "aria.home": "nokta, Startseite",
   "aria.skip": "Zum Inhalt",
   "aria.punkt": "Der Punkt",
@@ -447,9 +444,9 @@ const de: Record<string, string> = {
   "home.hero.forAria": "Seiten für Auftraggeber",
   // Text alternative for the halftone picture in the homepage hero canvas.
   "home.hero.picture": "Rasterbild aus Punkten nach einer Visualisierung des Studios: die Straßenfront des Beat Building, eines Wohn- und Geschäftshauses mit Sichtbetonfassade und übereinanderliegenden Balkonen.",
-  "footer.link.bt": "Für Bauträger",
-  "footer.link.arch": "Für Architekturbüros",
-  "footer.link.inst": "Für Institutionen",
+  "footer.link.bt": "für bauträger",
+  "footer.link.arch": "für architekturbüros",
+  "footer.link.inst": "für institutionen",
 
   "bt.needs.label": "Was wir brauchen",
   "bt.needs.text": "Grundrisse, Ansichten und Schnitte reichen für den Anfang. Alles Weitere hilft, ist aber keine Voraussetzung. Ist Ihr Termin knapp, sagen Sie es vorher, dann sagen wir Ihnen, ob es geht.",
@@ -556,7 +553,7 @@ const de: Record<string, string> = {
   "meta.impressum.title": "Impressum · nokta",
   "meta.impressum.desc": "Impressum von nokta, Designstudio aus NRW: Anbieterkennzeichnung nach § 5 DDG.",
   "impressum.heading": "Impressum",
-  "impressum.basis": "Angaben gemäß § 5 DDG",
+  "impressum.basis": "Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV",
   "impressum.country": "Deutschland",
   "impressum.contact.label": "Kontakt",
   "impressum.contact.email": "E-Mail:",

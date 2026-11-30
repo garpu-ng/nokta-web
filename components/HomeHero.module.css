@@ -1,0 +1,212 @@
+/* The first screen: the dot plate in a hairline frame on the sheet's gutter,
+   the text block over its left half, the halftone picture in the room to its
+   right. The canvas fills the box; the copy sits above it. Nothing darkens
+   the plate: the dots themselves keep clear of the type.
+
+   The copy is in the box's flow, and the box's ratio is a minimum height
+   rather than a fixed one: where the copy needs more room (a long locale, a
+   narrow tablet, the 44px touch links) the box grows instead of clipping it
+   or pushing it into the picture. */
+
+.hero {
+  padding: 24px var(--nk-gutter) 0;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* The old 16:8.2 box, capped at the viewport, never under 480px; written
+     as a min-height so content can still grow it. 100vw less the two
+     gutters is the box's own width. */
+  min-height: max(
+    480px,
+    min(calc((100vw - 2 * var(--nk-gutter)) * 0.5125), calc(100svh - 150px))
+  );
+  width: 100%;
+  overflow: hidden;
+  background: var(--nk-frame);
+  border: 1px solid var(--nk-hair);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+}
+
+.copy {
+  position: relative;
+  margin-left: clamp(28px, 4.5vw, 64px);
+  padding-block: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: min(48%, 620px);
+  color: var(--paper);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--headline-font);
+  font-size: clamp(38px, 4.8vw, 72px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 0;
+  max-width: 42ch;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.primary,
+.secondary {
+  /* 19px bold is large text, so paper on the brand red only has to clear
+     3:1. The box stays about as tall as the old 12px label: less padding,
+     line-height 1. Both labels share the size so the pair still matches. */
+  padding: 13px 22px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.secondary {
+  border: 1px solid var(--paper);
+  background: var(--nk-frame);
+  color: var(--paper);
+}
+
+.primary:hover,
+.secondary:hover {
+  transform: translateY(-2px);
+  color: var(--paper);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+/* The audience pages: two quiet text links under the buttons, so a
+   developer or an institution arriving from a letter finds its own page
+   without scrolling. */
+.audiences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.audience {
+  /* A text link still needs a 24px target; the box grows round the 13px
+     line rather than the type growing. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: var(--nk-frame);
+}
+
+.audience:hover {
+  color: var(--paper);
+  text-decoration-thickness: 2px;
+}
+
+.audience:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+/* ── Tablet ────────────────────────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .box {
+    /* 16:10, no viewport cap. */
+    min-height: max(480px, calc((100vw - 2 * var(--nk-gutter)) * 0.625));
+  }
+  .copy {
+    width: 54%;
+  }
+}
+
+/* ── Touch: the audience links get a finger-sized target ───────────── */
+@media (max-width: 899px) {
+  .audience {
+    min-height: 44px;
+  }
+  .audiences {
+    gap: 0 24px;
+  }
+}
+
+/* ── Phone: picture at the top, text below it ─────────────────────── */
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 16px;
+  }
+  .box {
+    min-height: 0;
+    align-items: stretch;
+  }
+  .copy {
+    /* The padding is the picture's room: the plate places the picture over
+       the first line of copy (InterferenceField's pictureRoom), so this is
+       what gives it its height and keeps it clear of the eyebrow. */
+    padding: clamp(240px, 80vw, 440px) 22px 28px;
+    margin-left: 0;
+    width: 100%;
+    gap: 12px;
+  }
+  .actions {
+    align-self: stretch;
+    flex-direction: column;
+  }
+  .primary,
+  .secondary {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
+  .primary:hover,
+  .secondary:hover {
+    transform: none;
+  }
+}

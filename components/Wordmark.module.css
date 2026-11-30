@@ -13,7 +13,7 @@
      is actually drawn the downscale differs by a mean alpha of 0.3/255. */
   aspect-ratio: 2000 / 410;
   height: 100%;
-  background-color: var(--text);
+  background-color: var(--paper);
   user-select: none;
   -webkit-mask: url("/nokta_logo.png") no-repeat center / contain;
   mask: url("/nokta_logo.png") no-repeat center / contain;

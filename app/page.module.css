@@ -1,316 +1,562 @@
-/* The homepage. Layout in words: docs/layout-start.md. Values from
-   docs/style.md: one face, 12 columns, 8px steps, hairlines, no radius,
-   no shadow, no motion. */
+/* The homepage, under the teaser band.
 
-/* No gutter on <main>: the shared blocks (components/sheet) carry their
-   own, so each of this page's own blocks carries it too. */
-.hero,
+   Three numbered sections, each opened by a Registerband
+   (components/nokta/SectionRule): 01 the claim and its plate, 02 the three
+   doors, 03 the selected works. Everything sits on the page gutter
+   (--nk-gutter, 40px on the desktop the design was drawn at) except the
+   teaser itself, which is full-bleed.
+
+   The vertical rhythm is one figure: a section opens 104px below the last
+   one, and the block under a Registerband starts 56px below it. Nothing on
+   this page picks its own spacing. */
+
 .section {
-  padding-inline: var(--gutter);
-}
-.contact {
-  margin-inline: var(--gutter);
+  padding-top: 104px;
 }
 
-.num {
-  grid-column: 1;
-  font-size: var(--fs-1);
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
+/* ── 01 · The plate, and who we work for beside it ───────────────────
+   The one-line plate is the studio's signature, so it leads the section: the
+   larger share of the row on a desktop sheet, the whole measure below that.
+   Who the studio works for is set beside it as the plate's note, standing on
+   the same foot line as the caption, so the two read as one figure and its
+   margin rather than as a paragraph with a picture next to it. */
 
-/* ── Shared ─────────────────────────────────────────────────────────── */
-
-.image {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: var(--media);
-}
-
-.imageLink,
-.workImage {
-  display: block;
-}
-
-/* The one button the page has, twice: ink field, ground type, square. */
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 var(--sp-3);
-  background: var(--text);
-  color: var(--ground);
-  font-size: var(--fs-2);
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: var(--radius);
-}
-.button:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.button:focus-visible {
-  outline-color: var(--text);
-}
-
-/* A section opens with a register line: a hairline, the section's name on
-   the left, a fact on the right where there is one. The big pause (104)
-   comes before the work and before the inquiry; between the parts that
-   belong together it is 64. */
-.section {
-  margin-top: var(--sp-6);
-}
-.near {
-  margin-top: var(--sp-5);
-}
-
-.head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: var(--sp-4);
-  border-top: 1px solid var(--hair);
-  padding-top: var(--sp-1);
-}
-
-.label {
-  margin: 0;
-  font-size: var(--fs-1);
-  font-weight: 400;
-  line-height: 24px;
-  color: var(--text);
-}
-.count {
-  font-size: var(--fs-1);
-  line-height: 24px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.caption,
-.meta {
-  font-size: var(--fs-1);
-  line-height: 24px;
-  color: var(--muted);
-}
-
-/* ── 1 · First screen ───────────────────────────────────────────────── */
-
-/* Text and picture share two lines: the headline starts on the image's
-   top edge, the button ends on its bottom edge. The text column stretches
-   to the figure's height; the bottom padding is the caption's line (8 + 24)
-   so the button lands on the image, not on the caption. */
-.hero {
+.opening {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: stretch;
-  padding-top: var(--sp-5);
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: end;
+  padding: 56px var(--nk-gutter) 0;
 }
 
-.heroText {
-  grid-column: 1 / span 5;
+.opening > * {
+  min-width: 0;
+}
+
+.body {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.6;
+  opacity: 0.85;
+  text-wrap: pretty;
+}
+
+.figure {
+  margin: 0;
+}
+
+/* The window the line is drawn in. Proportion rather than a fixed height, so
+   the plate keeps its format at every width, and a squarer one on a phone,
+   where a wide band would leave the building no room to be drawn at a size
+   worth reading. The ground is the site's empty-frame ink, so the plate is a
+   surface even before the canvas has drawn a frame, and stays one if the
+   script never runs at all. */
+.fieldPlate {
+  aspect-ratio: 16 / 10;
+  background: var(--nk-frame);
+  border: 1px solid var(--nk-hair);
+  overflow: hidden;
+}
+
+/* What the plate does, said once, under it: the caption a plate on this site
+   would carry, led by the red point the line is drawn from. Sentence case at
+   14px, because it is two sentences, not a spec line. Visible, and the only
+   text alternative: the canvas itself is aria-hidden. */
+.plateCaption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: 64ch;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  /* Held back by colour, not opacity, so the point before it stays the full
+     red. Paper at 75% on ink is about 7.8:1. */
+  color: color-mix(in srgb, var(--paper) 75%, transparent);
+  text-wrap: pretty;
+}
+.plateCaption::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  /* Baseline-aligned, so it stands on the first line's baseline and reaches
+     its x-height. */
+  background: var(--accent);
+}
+
+/* ── 02 · The three doors ──────────────────────────────────────────
+   Each row is a solid field in its material's motto colour and a door into
+   the wall, already filtered to that material. This is the one place on the
+   site where anything but the red is a surface — the rest of the sheet is
+   ink, paper and one accent, and these three exist to break that once.
+
+   The field colour arrives per-row as --nk-field (app/page.tsx). Type is
+   paper on all three: the colours in lib/colors.ts are the motto values
+   nudged down a few percent precisely so 16px body copy clears 4.5:1 on
+   them, so nothing here needs a per-colour exception. */
+
+.doors {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding-bottom: 32px;
-}
-.heroText .button {
-  margin-top: auto;
+  gap: 4px;
+  padding: 56px var(--nk-gutter) 0;
 }
 
-.title {
-  margin: -4px 0 0;
-  max-width: 14em;
-  font-size: var(--fs-5);
-  font-weight: 500;
-  line-height: 48px;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.sub {
-  margin: var(--sp-3) 0 var(--sp-4);
-  max-width: 30em;
-  font-size: var(--fs-3);
-  line-height: 32px;
-}
-
-.heroFigure {
-  grid-column: 6 / -1;
-  margin: 0;
-}
-
-.caption {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--sp-2);
-  padding-top: var(--sp-1);
-}
-.captionTitle {
-  color: var(--text);
-}
-
-/* ── 3 · Services ───────────────────────────────────────────────────── */
-
-.services {
-  margin: calc(-1 * var(--sp-4)) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.service {
+.door {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: baseline;
-  padding: var(--sp-3) 0;
-  border-bottom: 1px solid var(--hair);
-  color: var(--text);
+  grid-template-columns: 44px 76px 1fr 380px;
+  grid-template-areas: "folio mark title text";
+  gap: 28px;
+  align-items: center;
+  padding: 40px 32px;
+  background: var(--nk-field);
+  color: var(--paper);
+  text-decoration: none;
+  transition: padding 0.2s ease, filter 0.2s ease;
+}
+
+/* Reaching for a row steps it in and lifts the field a shade — the colour
+   answers the hand without becoming another colour. The mark answers too, in
+   its own stylesheet (KindMark.module.css keys off the .nk-door class). */
+.door:hover {
+  padding-left: 44px;
+  color: var(--paper);
+  filter: brightness(1.12);
+}
+
+/* A grid item's automatic minimum size is its min-content width, so a 52px
+   headline would hold the row wider than the screen rather than wrap. Zeroing
+   it lets the track shrink and the type reflow — the one rule that keeps every
+   grid on this page inside the sheet. */
+.door > * {
+  min-width: 0;
+}
+
+/* On a field the folio can no longer be the red — it would vanish into two of
+   the three. Paper, at full strength: the fields in lib/colors.ts were darkened
+   precisely so paper clears 4.5:1 on them (they land at 4.51–4.56), and any
+   opacity at all spends that margin — .75 put an 11px number at 3.2:1. It is
+   held back by its size and its tracking instead, which costs nothing. */
+.doorFolio {
+  grid-area: folio;
+  align-self: start;
+  font-size: 13px; /* the site's text floor; it was 11px */
+  letter-spacing: 0.08em;
+  /* Three folios in a column, and the mono that used to keep them the same
+     width is gone. Tabular figures are what that width actually was. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* The mark's frame. It has to carry a height of its own: the SVG inside is
+   sized in percent, and a grid track only ever gives it a width. */
+.doorMark {
+  grid-area: mark;
+  display: block;
+  width: 76px;
+  height: 76px;
+}
+
+.doorTitle {
+  grid-area: title;
+  font-family: var(--headline-font);
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* Full strength — and .92 was not it. The field colours are cut so that 16px
+   paper lands at 4.51–4.56:1, which leaves no room at all: at .92 this read
+   4.04–4.14:1 and failed the very threshold the colours were chosen for. */
+.doorText {
+  grid-area: text;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* The focus ring is paper here — the accent would sit on its own colour in
+   the middle field and disappear. */
+.door:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -6px;
+}
+
+/* ── 03 · Selected works ─────────────────────────────────────────────
+   One lead and one set, and the same caption under both.
+
+   This section used to be three grammars: a spread with its caption beside it,
+   a mirrored one, and a strip captioned in a line of small caps. A reader had to
+   learn
+   each of them, no two plates stood on the same baseline, and — because a plate
+   is cut to its work's own ratio while a caption keeps a fixed measure — both
+   spreads left some 400px of ink standing empty beside them.
+
+   So it is one grammar now: a plate, a hairline, a title, a line of facts.
+   The lead takes the whole measure of the sheet; the rest stand in a row
+   justified to that same measure, and every work with a sentence of its own
+   carries it under its facts. What varies between them is scale, not
+   vocabulary. */
+
+/* ── The plate ───────────────────────────────────────────────────────
+   A window cut to the work's own proportion: it fills whatever box it is given
+   and takes its height from the ratio, which arrives per plate as --nk-ratio
+   from app/page.tsx as the image's own `w / h`. So nothing is cropped to a
+   common shape — the wall shows a work at its own ratio too
+   (components/work/WorkCard.module.css) and this section is its five-work
+   preview. The ground shows only while the image decodes, so a frame is never a
+   hole in the page. */
+.plate {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--nk-ratio);
+  overflow: hidden;
+  background: var(--nk-media);
+}
+
+/* `contain`, not `cover`: the window is already cut to the image's ratio, so
+   there is nothing left to crop — and if an image ever misses its row in
+   lib/mediaSizes.ts and falls back to 3:4, it letterboxes on the media ground
+   instead of quietly cropping again. */
+.plateImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s ease;
+}
+.plateLink:hover .plateImg,
+.setLink:hover .plateImg {
+  transform: scale(1.04);
+}
+
+.plateLink {
+  display: block;
   text-decoration: none;
 }
-.serviceTitle {
-  grid-column: 2 / span 4;
-  font-size: var(--fs-3);
-  font-weight: 500;
-  line-height: 32px;
-}
-.serviceText {
-  grid-column: 7 / span 5;
-  font-size: var(--fs-2);
-  line-height: 24px;
-}
-.service:hover .serviceTitle {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
+
+/* ── The lead ────────────────────────────────────────────────────────
+   The first work of the selection, across the measure. --lead-h is the tallest
+   it may stand: a landscape work reaches both gutters long before it (the
+   teahouse panorama would want 1487px at 700 tall, and takes the sheet's 1420),
+   while a portrait one stops at the figure instead of running two thousand
+   pixels down the page. */
+.lead {
+  --lead-h: 700px;
+  padding: 56px var(--nk-gutter) 0;
 }
 
-.audiences {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--sp-3);
-  padding-top: var(--sp-3);
-}
-.audiencesLabel {
-  margin-right: var(--sp-1);
-  font-size: var(--fs-1);
-  color: var(--muted);
-}
-.audience {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+.lead .plate {
+  max-width: calc(var(--lead-h) * var(--nk-ratio));
 }
 
-/* ── 4 · Inquiry ────────────────────────────────────────────────────── */
-
-.contact {
+/* A plate caption, set the way a plate caption is set: a rule the width of the
+   work, the title under it, and the facts in the margin beside it. Two columns
+   rather than one so the sentence is never set across a metre of sheet — the
+   note keeps the 544px measure the caption has always had in this section. */
+.leadCaption {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  margin-top: var(--sp-6);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--hair);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 544px);
+  gap: 24px 56px;
+  align-items: start;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--nk-hair);
 }
-.contactTitle,
-.contactText,
-.contactActions {
-  grid-column: 1 / span 7;
-}
-.contactTitle {
+
+.leadTitle {
   margin: 0;
-  font-size: var(--fs-4);
-  font-weight: 500;
-  line-height: 40px;
+  overflow-wrap: break-word;
+  font-family: var(--headline-font);
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
 }
-.contactText {
-  margin: var(--sp-2) 0 var(--sp-4);
-  max-width: 34em;
-  font-size: var(--fs-2);
-  line-height: 24px;
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s ease;
 }
-.contactActions {
+.titleLink:hover {
+  color: var(--accent);
+}
+
+.leadText {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.7;
+  text-wrap: pretty;
+}
+
+/* ── The set ─────────────────────────────────────────────────────────
+   The rest of the selection, in a row justified to the measure. Each item's
+   share of the row is its work's own ratio — flex-grow and flex-basis both
+   proportional to --nk-ratio, with calc() turning `w / h` into the number they
+   want. Share a row out in proportion to the ratios and every plate in it comes
+   out the same height whatever shape it is, which is the whole reason to set it
+   this way: one top edge, one bottom edge, and the hairlines under them reading
+   as one ruled line across the sheet.
+
+   --row-h is the height the row is nominally set at, and the only figure that
+   decides where it breaks: each basis is that height's worth of its own plate,
+   so the row wraps as soon as the sheet can no longer hold them all at it. Four
+   across on a desktop sheet; two to a row from the tablet down, where the figure
+   rises so fewer fit; one on a phone. Nothing here has to know how many plates
+   the set holds or what shapes the selection put in it. */
+.set {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2) var(--sp-3);
-}
-.mail {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  gap: 56px;
+  padding: 88px var(--nk-gutter) 0;
 }
 
-/* ── Tablet ─────────────────────────────────────────────────────────── */
+.setItem {
+  --row-h: 300px;
+  flex-grow: calc(var(--nk-ratio));
+  flex-shrink: 1;
+  flex-basis: calc(var(--row-h) * var(--nk-ratio));
+  min-width: 0;
+}
+
+.setLink {
+  display: block;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+/* The lead's caption again, at the size the row gives it. */
+.setCaption {
+  display: block;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--nk-hair);
+}
+
+.setTitle {
+  display: block;
+  font-family: var(--headline-font);
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  transition: color 0.18s ease;
+}
+.setLink:hover .setTitle {
+  color: var(--accent);
+}
+
+/* Four to a row, a title is narrow enough to turn — and one title turning
+   would drop its facts a line below the other three, in the one place on the
+   sheet where three lines of facts are meant to read as one. So above the
+   breakpoint
+   where the row holds more than two, every title is given both lines whether it
+   uses them or not: the rules under the plates stay one line, and so do the
+   lines of facts under the titles. Below it the columns are half a sheet wide,
+   the titles sit on one line, and the reservation would only add air. */
+@media (min-width: 1200px) {
+  .setTitle {
+    min-height: 2.3em;
+  }
+}
+
+/* The facts, in the voice this site annotates work with everywhere: mode of
+   representation · year · who it was for, word for word what the wall and the
+   detail pages carry (components/work/WorkAnno.tsx). It replaces a line that
+   said kind and year only — the client is the third fact a reader wants, and it
+   was already written and already translated. */
+.anno {
+  display: block;
+  margin: 0;
+  /* 13px, the site's floor for an annotation (it was 11px). */
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Under the lead this is the one red mark in the section, and it takes the tint
+   cut for type: --accent itself is 3.00:1 on ink, which a 13px line cannot be
+   read at. In the set the same line is simply held back. */
+.leadAnno {
+  color: var(--accent-on-ink);
+}
+.setAnno {
+  margin-top: 10px;
+  /* .6 put 13px at 5.6:1; .7 gives the line that carries the client a
+     little more weight without competing with the title. */
+  opacity: 0.7;
+}
+
+/* The work's one line, under its facts: what the lead's note is, at the
+   row's size. Outside the link (app/page.tsx), so it is read as text, not
+   as part of the link's name. */
+.setText {
+  max-width: 52ch;
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  opacity: 0.7;
+  text-wrap: pretty;
+}
+
+/* The way on. A rule the width of the sheet, not a link in a heading. */
+.allWorks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 88px var(--nk-gutter) 128px;
+  padding: 32px 0;
+  border-top: 1px solid var(--nk-hair);
+  border-bottom: 1px solid var(--nk-hair);
+  color: var(--paper);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: padding 0.22s ease, color 0.22s ease;
+}
+.allWorks:hover {
+  padding-inline: 14px;
+  color: var(--accent-on-ink);
+}
+
+/* ── Tablet ──────────────────────────────────────────────────────────
+   The doors give up their description column — the text drops to a second
+   line under the title, with the mark holding both rows.
+
+   The set goes two to a row here: at 300px a row of four still fits a 1200px
+   sheet, and below that they would be reduced to thumbnails, so the figure rises
+   and the row breaks itself in half. Two portrait plates justified across a
+   tablet sheet stand about 740px tall — the size the wall gives them two-up.
+
+   The lead's caption gives up its second column: the title would be squeezed to
+   a third of the sheet to keep the note's measure beside it, so the note drops
+   under the title and keeps that measure there. */
 @media (max-width: 1199px) {
-  .heroText {
-    grid-column: 1 / span 6;
+  .section {
+    padding-top: 88px;
   }
-  .heroFigure {
-    grid-column: 7 / -1;
+
+  /* The plate takes the whole measure and the note drops under it: beside
+     a plate two thirds of a tablet sheet wide, the note would be a column of
+     single words. */
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
-  .title {
-    font-size: var(--fs-4);
-    line-height: 40px;
+  .fieldPlate {
+    aspect-ratio: 16 / 9;
   }
-  .serviceText {
-    grid-column: 7 / -1;
+
+  .door {
+    grid-template-columns: 40px 64px 1fr;
+    grid-template-areas:
+      "folio mark title"
+      ".     mark text";
+    gap: 10px 22px;
+    padding-inline: 28px;
+  }
+  .doorMark {
+    width: 64px;
+    height: 64px;
+    align-self: center;
+  }
+
+  .setItem {
+    --row-h: 500px;
+  }
+
+  .leadCaption {
+    grid-template-columns: minmax(0, 544px);
   }
 }
 
-/* ── Phone ──────────────────────────────────────────────────────────── */
+/* ── Phone ───────────────────────────────────────────────────────── */
 @media (max-width: 899px) {
-  .hero,
-  .contact {
-    display: block;
-  }
-  .hero {
-    padding-top: var(--sp-4);
-  }
-  .heroText {
-    display: block;
-    padding-bottom: var(--sp-4);
-  }
-  .title {
-    margin-top: 0;
-  }
-  .title {
-    font-size: var(--fs-4);
-    line-height: 36px;
-  }
-  .sub {
-    font-size: var(--fs-2);
-    line-height: 24px;
-  }
-  .heroText .button {
-    width: 100%;
-    justify-content: center;
-  }
-  .section,
-  .contact {
-    margin-top: var(--sp-5);
+  .section {
+    padding-top: 64px;
   }
 
-  .service {
-    grid-template-columns: 32px 1fr;
-    row-gap: var(--sp-1);
+  .opening {
+    gap: 32px;
+    padding-top: 36px;
   }
-  .serviceTitle {
-    grid-column: 2;
+
+  .fieldPlate {
+    aspect-ratio: 4 / 3;
   }
-  .serviceText {
-    grid-column: 2;
+  .plateCaption {
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* The door becomes a small card: the mark down the left, the folio and the
+     title beside it, the description across the foot. The whole row is the
+     link. */
+  .doors {
+    padding-top: 36px;
+  }
+  .door {
+    grid-template-columns: 44px 1fr;
+    grid-template-areas:
+      "mark folio"
+      "mark title"
+      "text text";
+    gap: 6px 16px;
+    padding: 26px 20px;
+  }
+  .door:hover {
+    padding-left: 26px;
+  }
+  .doorMark {
+    width: 44px;
+    height: 44px;
+    align-self: start;
+  }
+  .doorText {
+    margin-top: 10px;
+  }
+
+  /* The set stops being a row: one plate under the next, each taking the whole
+     measure and standing as tall as its ratio makes it — the wall's phone
+     column. Nothing is shared out down a column, so an item gives up its share
+     of one and is simply as tall as what is in it. */
+  .set {
+    flex-direction: column;
+    gap: 44px;
+    padding-top: 64px;
+  }
+  .setItem {
+    flex: 0 0 auto;
+  }
+
+  .allWorks {
+    margin-block: 64px 88px;
   }
 }
+
+/* Reduced motion: rows still step in on hover (it is a layout answer, not an
+   animation), but nothing eases and no plate zooms. */
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .plateImg,
+  .titleLink,
+  .setTitle,
+  .allWorks {
+    transition: none;
+  }
+  .plateLink:hover .plateImg,
+  .setLink:hover .plateImg {
+    transform: none;
+  }
+}
+

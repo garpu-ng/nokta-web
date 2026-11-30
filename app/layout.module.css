@@ -15,47 +15,94 @@
   flex: 1 0 auto;
 }
 
-/* The site header: one row, 64px, a hairline under it (docs/style.md).
+/* The site header — the title block of the sheet.
 
-   Laid out on the 12-column grid: the wordmark from column 1, the pages
-   from column 7 (components/NavLinks). The phone menu's panel takes a
-   full-width row of its own under the wordmark. */
+   One row on the page's own ink: the wordmark on the left, the four pages and
+   the language switch on the right. Nothing sticks and nothing floats; it
+   scrolls away with the page like anything else printed on the sheet.
+
+   It carries NO hairline of its own. The page underneath supplies the first
+   edge — the homepage's full-bleed video, or the rule under every other
+   page's h1 block — and a second line here would only crowd it. */
 
 .header {
-  /* Above the incoming-page fade (.nk-page-fade, z-index 1). */
+  /* Positioned so the header always paints above the incoming-page fade
+     (.nk-page-fade, z-index 1) — pages that pull content upward can't cover it. */
   position: relative;
   z-index: 2;
-  color: var(--text);
-  border-bottom: 1px solid var(--hair);
+  color: var(--paper);
 }
 
 .row {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  display: flex;
   align-items: center;
-  column-gap: var(--col-gap);
-  min-height: var(--header-h);
-  padding-inline: var(--gutter);
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px var(--nk-gutter);
 }
 
 .brandWord {
-  grid-column: 1 / span 3;
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  min-height: var(--header-h);
+  display: block;
   flex-shrink: 0;
+  line-height: 0;
   color: inherit;
   text-decoration: none;
 }
 
-/* The wordmark is a mask filled with the type colour (components/Wordmark). */
+/* Wordmark. Colour and silhouette are the Wordmark component's business
+   (a mask filled with var(--paper), so it is the same creme as the type);
+   all the header sets is how tall it stands. */
 .brandLogo {
-  height: 22px;
+  height: 28px;
 }
 
+/* The pages, then the language and motion switches — one group,
+   right-aligned. It may wrap: if a long locale ever leaves the row short, the
+   switches drop as one to a second line under the pages, right-aligned,
+   instead of pushing the row past the sheet. The nav itself never wraps above
+   the phone breakpoint, so it is always the switches that move. */
+.right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 34px;
+}
+
+/* Language and motion side by side, a little further apart than the languages
+   are from each other, so the switch does not read as a fifth language. */
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ── Tablet ──────────────────────────────────────────────────────────
+   The gutter tightens on its own (--nk-gutter); only the gap between the
+   nav and the language switch needs closing by hand. */
+@media (max-width: 1199px) {
+  .right {
+    column-gap: 24px;
+  }
+}
+
+/* ── Phone ───────────────────────────────────────────────────────────
+   On a 390px screen the wordmark leaves ~200px next to it — enough for the
+   four words or the language switch, not both. Stack: wordmark on its own
+   line, the nav and the switch on a row beneath it, both left-aligned with
+   the wordmark so the header keeps one left edge. */
 @media (max-width: 899px) {
-  .brandWord {
-    grid-column: 1 / span 6;
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-block: 20px 12px;
+  }
+  .right {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 20px;
+    row-gap: 4px;
   }
 }

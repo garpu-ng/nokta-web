@@ -8,7 +8,7 @@
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: var(--ground);
+  background: var(--ink);
   overflow: hidden;
   cursor: crosshair;
 }
@@ -29,10 +29,10 @@
   pointer-events: none;
 }
 .word {
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1;
-  color: var(--text);
+  color: var(--paper);
   font-size: clamp(2rem, 7vw, 5rem);
   user-select: none;
 }
@@ -44,7 +44,7 @@
   display: inline-block;
   width: 0.2em;
   height: auto;
-  color: var(--ground);
+  color: var(--ink);
   margin-left: 0.06em;
   vertical-align: -0.02em;
 }
@@ -60,7 +60,7 @@
   font-size: 13px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--paper);
   /* .5 was 4.25:1 on ink; .7 is 7.08:1. */
   opacity: 0.7;
   text-decoration: none;

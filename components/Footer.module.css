@@ -1,122 +1,150 @@
-/* Global footer. Values from docs/style.md: hairline above, 12-column
-   grid, one face, no fields of colour, no column headings. */
+/* Global footer — the colophon of the sheet, and the masthead's counterpart.
+
+   It sits on the page's own ink and is separated from the page by a single
+   hairline rather than by a change of colour: since Kolonnade the whole sheet
+   is ink, so the footer is no longer a slab laid onto the page — it is the
+   foot of the page. It shares the masthead's full-bleed gutter, so the
+   wordmark that opens the sheet and the one that closes it stand on the same
+   left edge.
+
+   Colour comes from the three tokens only. */
 
 .footer {
   flex-shrink: 0;
-  margin-top: var(--sp-6);
-  border-top: 1px solid var(--hair);
-  color: var(--text);
+  border-top: 1px solid var(--nk-hair);
+  color: var(--paper);
+  line-height: 1.5;
 }
 
+/* Brand block, then the three link columns — four columns on one row, the
+   brand taking whatever the fixed three leave it. */
 .inner {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  row-gap: var(--sp-3);
-  padding: var(--sp-4) var(--gutter) var(--sp-5);
+  grid-template-columns: 1fr 160px 160px 200px;
+  gap: 48px;
+  align-items: start;
+  padding: 56px var(--nk-gutter) 24px;
 }
 
+/* ── Brand block ─────────────────────────────────────────────────────── */
 .brand {
-  grid-column: 1 / span 4;
-}
-.pages {
-  grid-column: 7 / -1;
+  max-width: 340px;
 }
 
-.markLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
+/* The wordmark's own row. line-height:0 keeps the box tight to the image. */
+.mark {
+  display: block;
+  line-height: 0;
 }
+.markLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  line-height: 0;
+}
+/* Same mark as the masthead, a step smaller. */
 .markLogo {
-  height: 20px;
+  height: 24px;
 }
 
 .tag {
-  margin: var(--sp-1) 0 0;
-  max-width: 32ch;
-  font-size: var(--fs-2);
-  line-height: 24px;
+  margin: 18px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.7;
 }
 
 .email {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-2);
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-/* The pages as one running line that wraps, like an index set in a
-   colophon, not as a set of columns. */
-.list {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--sp-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.link,
-.small {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--text);
+  display: inline-block;
+  /* The address was an 18px-tall target. Block padding makes it 44px; the
+     negative margin hands the space back so the block sits where it did. */
+  padding-block: 11px;
+  margin-top: 5px;
+  margin-bottom: -11px;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: var(--paper);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
-.link {
-  font-size: var(--fs-2);
-}
-.link:hover,
-.small:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+.email:hover {
+  color: var(--accent-on-ink);
 }
 
+/* ── Link columns ────────────────────────────────────────────────────
+   The <nav> keeps its landmark but gives up its box, so its three columns
+   become items of the footer's own grid rather than a nested flex row. */
+.cols {
+  display: contents;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* .62 on ink is 5.83:1. 13px, the site's floor (it was 10px). */
+.colH {
+  margin-bottom: 5px; /* + the 9px column gap = the 14px the design asks for */
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+/* padding-block gives the colophon's links a 44px target on a phone without
+   opening the column up: the negative margin hands the space back to the grid,
+   so the rows sit exactly where they did. */
+.link {
+  width: fit-content;
+  padding-block: 11px;
+  margin-block: -11px;
+  font-size: 16px;
+  color: var(--paper);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+/* --accent is 3.00:1 on ink; the hover took a 15px link under AA precisely
+   when the reader was pointing at it. The type tint holds the same red. */
+.link:hover {
+  color: var(--accent-on-ink);
+}
+
+/* ── Bottom line: copyright + disciplines ────────────────────────────── */
 .bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0 var(--sp-3);
-  padding: var(--sp-1) var(--gutter);
-  border-top: 1px solid var(--hair);
-  font-size: var(--fs-1);
-  color: var(--muted);
+  gap: 12px;
+  padding: 18px var(--nk-gutter) 26px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.62; /* 5.83:1 on ink */
 }
 
-.legal {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--sp-3);
-}
-.small {
-  color: var(--muted);
-}
-.small:hover {
-  color: var(--text);
-}
-
+/* ── Tablet: the three fixed columns pair up under the brand ────────── */
 @media (max-width: 1199px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
   .brand {
-    grid-column: 1 / span 6;
+    grid-column: 1 / -1;
+    max-width: none;
   }
 }
 
-@media (max-width: 899px) {
-  .brand,
-  .pages {
-    grid-column: 1 / -1;
+/* ── Phone ───────────────────────────────────────────────────────────── */
+@media (max-width: 599px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 40px;
   }
-  .list {
+  .bottom {
     flex-direction: column;
+    gap: 8px;
   }
 }
