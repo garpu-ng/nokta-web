@@ -25,7 +25,10 @@
 html {
   margin: 0;
   padding: 0;
-  background: var(--ink);
+  background: var(--ground);
+  /* Only 400 and 500 are loaded. Without this a rule asking for 700 would
+     get a smeared fake bold instead of the 500 it falls back to. */
+  font-synthesis: none;
   scroll-behavior: smooth;
   /* Stop mobile browsers inflating text on orientation change. */
   -webkit-text-size-adjust: 100%;
@@ -34,13 +37,9 @@ html {
 body {
   margin: 0;
   padding: 0;
-  /* One studio, one sheet — turned over. Since Kolonnade every page is ink
-     top to bottom and the type is paper. The few sections that are still
-     printed the old way round (the Leistungen register on /studio, the work
-     plates) paint paper over it and set their own ink type; nothing else
-     washes the page. */
-  background: var(--ink);
-  color: var(--paper);
+  /* Light ground, dark type: docs/style.md. */
+  background: var(--ground);
+  color: var(--text);
   /* Everything renders in DM Sans. A plain body rule suffices now that the old
      Webflow reset (html{font-family:sans-serif}) is gone: content inherits
      this, and the class rules that want the headline face instead (headings,
@@ -71,7 +70,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--headline-font);
+  font-family: var(--font);
+  font-weight: 500;
 }
 
 /* Form controls don't inherit font-family by default — opt them back into DM Sans
@@ -131,13 +131,11 @@ textarea {
   }
 }
 
-/* Selecting text is the one moment the reader marks up the sheet, so it is
-   marked in the studio's own ink: the accent as the field, paper as the type.
-   The single place the red is allowed to be a surface besides the contact
-   band's disc — and the reader is the one who asks for it. */
+/* Selected text: the type and the ground trade places. No red: the red is
+   kept for one thing per screen, and a selection can be anywhere. */
 ::selection {
-  background: var(--accent);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--ground);
 }
 
 /* ── Cross-cutting utilities ─────────────────────────────────────────── */

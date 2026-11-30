@@ -17,3 +17,12 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 export function isLocale(v: string | undefined | null): v is Locale {
   return !!v && (LOCALES as readonly string[]).includes(v);
 }
+
+/* Each language named in itself, for the open language list. Not translated:
+   a reader looking for their own language looks for its own name. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  de: "Deutsch",
+  en: "English",
+  tr: "Türkçe",
+  ja: "日本語",
+};

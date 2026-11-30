@@ -52,7 +52,7 @@
   gap: 32px;
   align-items: start;
   padding: 30px 0;
-  border-bottom: 1px solid rgba(26, 26, 24, 0.22);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
 /* Nudged down so the folio sits on the title's baseline rather than on its

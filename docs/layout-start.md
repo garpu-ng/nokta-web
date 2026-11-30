@@ -8,9 +8,9 @@ Leser: Empfänger einer Akquise-Mail, Architekturbüro, Bauträger oder Amt in N
 
 Eine Zeile, 64 px hoch, Hintergrund Papier, unten eine Haarlinie.
 - Links das Wortzeichen „nokta“ mit rotem Punkt, verlinkt auf `/`.
-- Rechts vier Einträge in normaler Schreibung ohne Punkt: Arbeiten, Leistungen, Studio, Kontakt. „Leistungen“ führt auf `/3d-visualisierung`. Der aktuelle Eintrag ist rot.
-- Ganz rechts die Sprache als ein Kürzel „DE“. Ein Klick öffnet eine kurze Liste mit DE, EN, TR, JA.
-- Der Bewegungs-Schalter entfällt, weil auf der Startseite keine Animation übrig bleibt (siehe Verbotsliste).
+- Ab der Rasterlinie von Spalte 7 vier Einträge in normaler Schreibung ohne Punkt: Arbeiten, Leistungen, Studio, Kontakt. „Leistungen“ führt auf `/3d-visualisierung`. Der aktuelle Eintrag ist rot.
+- Ganz rechts die Sprache als ein Kürzel „DE“. Ein Klick lässt EN, TR und JA in derselben Zeile folgen, ohne schwebende Liste.
+- Der Bewegungs-Schalter steht im Fuß, solange andere Seiten noch Animation haben, und entfällt danach.
 - Mobil (390): Wortzeichen links, rechts „Menü“. Das Menü öffnet sich als Fläche über die ganze Breite mit den vier Einträgen untereinander (Tap-Ziel 48 px) und der Sprachwahl darunter.
 
 ## 1. Erster Bildschirm
@@ -50,7 +50,7 @@ Kein rotes Band. Haarlinie, dann in Spalten 1 bis 7:
 
 ## Fuß
 
-Haarlinie. Wortzeichen, E-Mail, Impressum, Datenschutz, Shop. Eine Zeile auf Desktop, gestapelt auf Mobil. Der rote Punkt im Wortzeichen bleibt die Tür zu `/punkt`.
+Haarlinie. Links Wortzeichen, ein Satz über das Studio und die E-Mail. Ab Spalte 7 alle Seiten als fortlaufende Zeile, einschließlich der drei Zielseiten und des Shops. Darunter eine Zeile mit Copyright, Impressum, Datenschutz und dem Bewegungs-Schalter. Keine Spaltenüberschriften. Mobil alles untereinander.
 
 ## Neue oder geänderte Texte
 

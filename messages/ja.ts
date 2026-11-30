@@ -392,6 +392,7 @@ const ja: Record<string, string> = {
   // （components/Footer.tsx）。motto はルートのソーシャルカードの
   // キャプションにもなる（app/opengraph-image.tsx）。
   "footer.tag1": "NRW州のデザインスタジオ。",
+  "og.services": "NRW州の建築ビジュアライゼーション、エディトリアル、印刷",
   // The studio's line. One string, three places: the footer, the
   // generated social card, and the homepage plate it is knocked into.
   "studio.motto": "点から線を経て形へ。",
@@ -416,8 +417,10 @@ const ja: Record<string, string> = {
   "nav.home": "ホーム",
   "nav.studio": "スタジオ",
   "nav.arbeiten": "作品",
-  "nav.viz": "ビジュアライゼーション",
+  "nav.viz": "サービス",
   "nav.contact": "お問い合わせ",
+  "nav.menu": "メニュー",
+  "nav.close": "閉じる",
   "aria.home": "nokta、ホーム",
   "aria.skip": "本文へスキップ",
   "aria.punkt": "点",

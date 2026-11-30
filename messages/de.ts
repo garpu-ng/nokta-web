@@ -346,7 +346,7 @@ const de: Record<string, string> = {
   "viz.faq.3.a": "Ja. Etwa die Hälfte unserer Bilder zeigt Innenräume, vom Wohnzimmer bis zur Werkstatt einer Fahrradstation.",
   "viz.cta.text": "Sie planen ein Projekt und brauchen Bilder davon?",
   "viz.cta.button": "Visualisierung anfragen",
-  "footer.link.viz": "3d-visualisierung",
+  "footer.link.viz": "3D-Visualisierung",
 
   // Bildtexte der Projektbilder, je Projekt und Bildnummer (ab 1).
   "projects.alt.sanktgores.1": "Ecke des Hauses aus hellem Ziegel mit rundem Fenster und Holzfenstern mit Rundbögen, Äste im Vordergrund",
@@ -410,12 +410,12 @@ const de: Record<string, string> = {
   "footer.col.seiten": "Seiten",
   "footer.col.rechtliches": "Rechtliches",
   "footer.col.social": "Social",
-  "footer.link.arbeiten": "arbeiten",
-  "footer.link.studio": "studio",
-  "footer.link.shop": "shop",
-  "footer.link.kontakt": "kontakt",
-  "footer.link.impressum": "impressum",
-  "footer.link.datenschutz": "datenschutz",
+  "footer.link.arbeiten": "Arbeiten",
+  "footer.link.studio": "Studio",
+  "footer.link.shop": "Shop",
+  "footer.link.kontakt": "Kontakt",
+  "footer.link.impressum": "Impressum",
+  "footer.link.datenschutz": "Datenschutz",
   "footer.disciplines": "Visualisierung · Editorial · Druck · CAD",
 
   // ── 404 / not-found ───────────────────────────────────────────────
@@ -426,10 +426,12 @@ const de: Record<string, string> = {
 
   // ── Header nav / aria ─────────────────────────────────────────────
   "nav.home": "start.",
-  "nav.studio": "studio.",
-  "nav.arbeiten": "arbeiten.",
-  "nav.viz": "visualisierung.",
-  "nav.contact": "kontakt.",
+  "nav.studio": "Studio",
+  "nav.arbeiten": "Arbeiten",
+  "nav.viz": "Leistungen",
+  "nav.contact": "Kontakt",
+  "nav.menu": "Menü",
+  "nav.close": "Schließen",
   "aria.home": "nokta, Startseite",
   "aria.skip": "Zum Inhalt",
   "aria.punkt": "Der Punkt",
@@ -444,9 +446,9 @@ const de: Record<string, string> = {
   "home.hero.forAria": "Seiten für Auftraggeber",
   // Text alternative for the halftone picture in the homepage hero canvas.
   "home.hero.picture": "Rasterbild aus Punkten nach einer Visualisierung des Studios: die Straßenfront des Beat Building, eines Wohn- und Geschäftshauses mit Sichtbetonfassade und übereinanderliegenden Balkonen.",
-  "footer.link.bt": "für bauträger",
-  "footer.link.arch": "für architekturbüros",
-  "footer.link.inst": "für institutionen",
+  "footer.link.bt": "Für Bauträger",
+  "footer.link.arch": "Für Architekturbüros",
+  "footer.link.inst": "Für Institutionen",
 
   "bt.needs.label": "Was wir brauchen",
   "bt.needs.text": "Grundrisse, Ansichten und Schnitte reichen für den Anfang. Alles Weitere hilft, ist aber keine Voraussetzung. Ist Ihr Termin knapp, sagen Sie es vorher, dann sagen wir Ihnen, ob es geht.",

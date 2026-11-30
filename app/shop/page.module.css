@@ -57,7 +57,6 @@
   width: 100%;
   height: auto;
   aspect-ratio: var(--nk-ratio);
-  box-shadow: 0 6px 22px rgba(26, 26, 24, 0.16);
 }
 
 .caption {

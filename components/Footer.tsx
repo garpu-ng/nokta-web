@@ -1,72 +1,55 @@
 import Link from "next/link";
 import { getT } from "@/lib/i18n";
+import MotionToggle from "@/components/MotionToggle";
 import Wordmark from "@/components/Wordmark";
 import styles from "./Footer.module.css";
 
-// Global footer — the colophon of the sheet, and the masthead's counterpart:
-// the same ink, the same full-bleed gutter, the same wordmark asset, so the
-// header's left edge and this one are the single left edge of the page.
-// Three short link columns (the pages, the legal ones, the profiles) beside
-// the contact block. Profile links (Instagram, LinkedIn, Behance) come back
-// when the profiles exist; until then the column carries mail only. The wordmark stands on its own here — the closing period
-// used to be set beside it as type, which the headline font renders square,
-// so it was dropped rather than faked.
+/* Global footer. A hairline, then two blocks on the 12-column grid: the
+   studio and its address from column 1, the pages as one running line from
+   column 7. Under them a line with the copyright, the two legal pages and
+   the motion switch.
+
+   No column headings: the reader knows a list of page names when they see
+   one. The motion switch lives here, not in the header, while some pages
+   still move. It goes when the last one stops. */
 export default async function Footer() {
   const t = await getT();
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <span className={styles.mark}>
-            <Link href="/" className={styles.markLink} aria-label={t("aria.home")}>
-              {/* The same masked wordmark the masthead carries, a step
-                  smaller — see components/Wordmark.tsx. */}
-              <Wordmark className={styles.markLogo} />
-            </Link>
-          </span>
+          <Link href="/" className={styles.markLink} aria-label={t("aria.home")}>
+            <Wordmark className={styles.markLogo} />
+          </Link>
           <p className={styles.tag}>
-            {t("footer.tag1")}
-            <br />
-            {t("studio.motto")}
+            {t("footer.tag1")} {t("studio.motto")}
           </p>
           <a href="mailto:hallo@nokta-studio.de" className={styles.email}>
             hallo@nokta-studio.de
           </a>
         </div>
 
-        {/* The nav keeps its landmark but gives up its box (display:contents),
-            so its three columns are items of the footer grid above. */}
-        <nav className={styles.cols} aria-label="Footer">
-          {/* The pages. "Arbeiten" is the full wall, which since Kolonnade
-              lives at its own route — the homepage shows four. */}
-          <div className={styles.col}>
-            <span className={styles.colH}>{t("footer.col.seiten")}</span>
-            <Link href="/arbeiten" className={styles.link}>{t("footer.link.arbeiten")}</Link>
-            <Link href="/3d-visualisierung" className={styles.link}>{t("footer.link.viz")}</Link>
-            <Link href="/bautraeger" className={styles.link}>{t("footer.link.bt")}</Link>
-            <Link href="/architekturbueros" className={styles.link}>{t("footer.link.arch")}</Link>
-            <Link href="/fuer-institutionen" className={styles.link}>{t("footer.link.inst")}</Link>
-            <Link href="/studio" className={styles.link}>{t("footer.link.studio")}</Link>
-            <Link href="/shop" className={styles.link}>{t("footer.link.shop")}</Link>
-            <Link href="/kontakt" className={styles.link}>{t("footer.link.kontakt")}</Link>
-          </div>
-
-          <div className={styles.col}>
-            <span className={styles.colH}>{t("footer.col.rechtliches")}</span>
-            <Link href="/impressum" className={styles.link}>{t("footer.link.impressum")}</Link>
-            <Link href="/datenschutz" className={styles.link}>{t("footer.link.datenschutz")}</Link>
-          </div>
-
-          <div className={styles.col}>
-            <span className={styles.colH}>{t("footer.col.social")}</span>
-            <a href="mailto:hallo@nokta-studio.de" className={styles.link}>{t("footer.link.email")}</a>
-          </div>
+        <nav className={styles.pages} aria-label={t("footer.col.seiten")}>
+          <ul className={styles.list}>
+            <li><Link href="/arbeiten" className={styles.link}>{t("footer.link.arbeiten")}</Link></li>
+            <li><Link href="/3d-visualisierung" className={styles.link}>{t("footer.link.viz")}</Link></li>
+            <li><Link href="/bautraeger" className={styles.link}>{t("footer.link.bt")}</Link></li>
+            <li><Link href="/architekturbueros" className={styles.link}>{t("footer.link.arch")}</Link></li>
+            <li><Link href="/fuer-institutionen" className={styles.link}>{t("footer.link.inst")}</Link></li>
+            <li><Link href="/studio" className={styles.link}>{t("footer.link.studio")}</Link></li>
+            <li><Link href="/shop" className={styles.link}>{t("footer.link.shop")}</Link></li>
+            <li><Link href="/kontakt" className={styles.link}>{t("footer.link.kontakt")}</Link></li>
+          </ul>
         </nav>
       </div>
 
       <div className={styles.bottom}>
-        <span>© 2026 nokta · NRW, DE</span>
-        <span>{t("footer.disciplines")}</span>
+        <nav className={styles.legal} aria-label={t("footer.col.rechtliches")}>
+          <span>© 2026 nokta · NRW</span>
+          <Link href="/impressum" className={styles.small}>{t("footer.link.impressum")}</Link>
+          <Link href="/datenschutz" className={styles.small}>{t("footer.link.datenschutz")}</Link>
+        </nav>
+        <MotionToggle label={t("motion.label")} name={t("aria.motion")} />
       </div>
     </footer>
   );

@@ -12,7 +12,7 @@
    1.9:1 on ink; a control's edge has to clear 3:1 (WCAG 1.4.11), and paper
    at .45 lands at 3.7:1. */
 .form {
-  --field-rule: rgba(233, 224, 206, 0.45);
+  --field-rule: var(--control);
   display: block;
 }
 
@@ -97,7 +97,7 @@
    still clears 4.5:1 like body text: on this ink, .62 lands at 5.8:1. */
 .input::placeholder,
 .textarea::placeholder {
-  color: rgba(233, 224, 206, 0.62);
+  color: var(--muted);
 }
 
 /* A field the reader has been sent back to. The rule is the signal — colour

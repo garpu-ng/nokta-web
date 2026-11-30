@@ -31,7 +31,6 @@
   max-width: 100%;
   min-width: 0; /* Safari flex: keep the img from ignoring max-width */
   height: auto;
-  box-shadow: 0 6px 26px rgba(26, 26, 24, 0.18);
 }
 
 .info {
@@ -48,7 +47,7 @@
 .passport {
   margin: 0;
   border: 1px solid var(--nk-hair);
-  background: rgba(233, 224, 206, 0.04);
+  background: var(--frame);
   color: var(--paper);
   font-size: 0.8125rem;
   letter-spacing: 0.05em;

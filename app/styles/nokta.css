@@ -32,7 +32,7 @@
 .wa-page p {
   font-size: 1rem;
   line-height: 1.75;
-  color: rgba(233, 224, 206, 0.8);
+  color: color-mix(in srgb, var(--paper) 80%, transparent);
   margin-bottom: 1.25rem;
 }
 
@@ -159,7 +159,7 @@
 .nk-404__text {
   font-size: 1rem;
   line-height: 1.8;
-  color: rgba(233, 224, 206, 0.72); /* 7.42:1 on ink */
+  color: var(--muted);
   max-width: 46ch;
   margin: 1rem 0 0;
 }
