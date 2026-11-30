@@ -19,7 +19,7 @@ const tr: Record<string, string> = {
   "home.wall.aria": "Tüm işler",
   "home.hero.eyebrow": "NRW’den tasarım stüdyosu",
   "home.hero.title": "Mimariyi görünür kılıyoruz.",
-  "home.hero.sub": "Mimarlık ofisleri, proje geliştiriciler, bireysel müşteriler ve kamu işverenleri için 3B görselleştirme, editoryal ve baskı.",
+  "home.hero.sub": "NRW’deki mimarlık ofisleri, proje geliştiriciler ve kamu kurumları için 3B görselleştirme. Ayrıca editoryal tasarım, dizgi ve CAD baskı.",
   "home.hero.ctaWork": "İşleri görün",
   "home.hero.ctaContact": "Proje talebi gönderin",
   // ── Kolonnade: ana sayfa hero, giriş, üç hizmet satırı ────────────

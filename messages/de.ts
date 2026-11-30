@@ -27,7 +27,7 @@ const de: Record<string, string> = {
   "home.wall.aria": "Alle Arbeiten",
   "home.hero.eyebrow": "Designstudio aus NRW",
   "home.hero.title": "Wir machen Architektur sichtbar.",
-  "home.hero.sub": "3D-Visualisierung, Editorial und Druck für Architekturbüros, Bauträger, private Bauherren und öffentliche Auftraggeber.",
+  "home.hero.sub": "3D-Visualisierungen für Architekturbüros, Bauträger und öffentliche Auftraggeber in NRW. Dazu Editorial, Satz und CAD-Druck.",
   "home.hero.ctaWork": "Arbeiten ansehen",
   "home.hero.ctaContact": "Projekt anfragen",
   // ── Kolonnade: homepage hero, intro, the three service rows ───────

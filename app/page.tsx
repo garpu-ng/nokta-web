@@ -233,12 +233,6 @@ export default async function HomePage() {
         sub={t("home.hero.sub")}
         ctaWork={t("home.hero.ctaWork")}
         ctaContact={t("home.hero.ctaContact")}
-        audiences={[
-          { href: "/bautraeger", label: t("home.hero.forBt") },
-          { href: "/architekturbueros", label: t("home.hero.forArch") },
-          { href: "/fuer-institutionen", label: t("home.hero.forInst") },
-        ]}
-        audiencesLabel={t("home.hero.forAria")}
         pictureAlt={t("home.hero.picture")}
       />
 

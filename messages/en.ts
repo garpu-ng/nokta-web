@@ -24,7 +24,7 @@ const en: Record<string, string> = {
   "home.wall.aria": "All work",
   "home.hero.eyebrow": "Design studio from NRW",
   "home.hero.title": "We make architecture visible.",
-  "home.hero.sub": "3D visualisation, editorial and print for architecture practices, developers, private clients and public bodies.",
+  "home.hero.sub": "3D visualisations for architecture firms, developers and public clients in NRW. Also editorial design, typesetting and CAD prints.",
   "home.hero.ctaWork": "See the work",
   "home.hero.ctaContact": "Send an enquiry",
   // ── Kolonnade: homepage hero, intro, the three service rows ───────

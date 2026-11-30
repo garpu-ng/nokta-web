@@ -1,48 +1,29 @@
-/* The first screen: the dot plate in a hairline frame on the sheet's gutter,
-   the text block over its left half, the halftone picture in the room to its
-   right. The canvas fills the box; the copy sits above it. Nothing darkens
-   the plate: the dots themselves keep clear of the type.
-
-   The copy is in the box's flow, and the box's ratio is a minimum height
-   rather than a fixed one: where the copy needs more room (a long locale, a
-   narrow tablet, the 44px touch links) the box grows instead of clipping it
-   or pushing it into the picture. */
+/* The homepage hero: one frame, two fields. The copy on the left on plain
+   ground, the halftone plate on the right. Same colours, faces and frame as
+   before; only the text no longer sits on the raster. */
 
 .hero {
   padding: 24px var(--nk-gutter) 0;
 }
 
 .box {
-  position: relative;
-  display: flex;
-  align-items: center;
-  /* The old 16:8.2 box, capped at the viewport, never under 480px; written
-     as a min-height so content can still grow it. 100vw less the two
-     gutters is the box's own width. */
-  min-height: max(
-    480px,
-    min(calc((100vw - 2 * var(--nk-gutter)) * 0.5125), calc(100svh - 150px))
-  );
-  width: 100%;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  /* Tall enough to read as the first screen, never taller than it. */
+  min-height: max(480px, min(calc(100svh - 150px), 720px));
   background: var(--nk-frame);
   border: 1px solid var(--nk-hair);
 }
 
-.field {
-  position: absolute;
-  inset: 0;
-}
+/* ── Copy ─────────────────────────────────────────────────────────── */
 
 .copy {
-  position: relative;
-  margin-left: clamp(28px, 4.5vw, 64px);
-  padding-block: 40px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
-  gap: 18px;
-  width: min(48%, 620px);
+  gap: 20px;
+  padding: 48px clamp(28px, 4.5vw, 64px);
   color: var(--paper);
 }
 
@@ -51,12 +32,13 @@
   font-size: 13px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  opacity: 0.72; /* 7.4:1 on the frame */
 }
 
 .title {
   margin: 0;
   font-family: var(--headline-font);
-  font-size: clamp(38px, 4.8vw, 72px);
+  font-size: clamp(38px, 4.4vw, 68px);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -65,25 +47,27 @@
 
 .sub {
   margin: 0;
-  max-width: 42ch;
-  font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.55;
+  max-width: 40ch;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 8px;
 }
 
-.primary,
-.secondary {
-  /* 19px bold is large text, so paper on the brand red only has to clear
-     3:1. The box stays about as tall as the old 12px label: less padding,
-     line-height 1. Both labels share the size so the pair still matches. */
-  padding: 13px 22px;
+/* The one button: the studio's red field. Paper on #b83636 is 4.43:1, so
+   the label is large (19px bold), which needs 3:1. */
+.primary {
+  padding: 15px 24px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
   font-size: 19px;
   font-weight: 700;
   line-height: 1;
@@ -91,122 +75,93 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.18s ease, background-color 0.18s ease;
+  transition: transform 0.18s ease;
 }
-
-.primary {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--paper);
-}
-
-.secondary {
-  border: 1px solid var(--paper);
-  background: var(--nk-frame);
-  color: var(--paper);
-}
-
-.primary:hover,
-.secondary:hover {
+.primary:hover {
   transform: translateY(-2px);
   color: var(--paper);
 }
-
 .primary:focus-visible,
-.secondary:focus-visible {
+.workLink:focus-visible {
   outline: 2px solid var(--paper);
   outline-offset: 3px;
 }
 
-/* The audience pages: two quiet text links under the buttons, so a
-   developer or an institution arriving from a letter finds its own page
-   without scrolling. */
-.audiences {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-
-.audience {
-  /* A text link still needs a 24px target; the box grows round the 13px
-     line rather than the type growing. */
+/* The way to the work: a link, not a second button. */
+.workLink {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 17px;
   color: var(--paper);
   text-decoration: underline;
-  text-underline-offset: 4px;
-  background: var(--nk-frame);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
 }
-
-.audience:hover {
-  color: var(--paper);
+.workLink:hover {
   text-decoration-thickness: 2px;
 }
 
-.audience:focus-visible {
-  outline: 2px solid var(--paper);
-  outline-offset: 3px;
+/* ── Plate ────────────────────────────────────────────────────────── */
+
+.plate {
+  position: relative;
+  min-height: 320px;
+  border-left: 1px solid var(--nk-hair);
+  overflow: hidden;
 }
 
-/* ── Tablet ────────────────────────────────────────────────────────── */
+.field {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Tablet ───────────────────────────────────────────────────────── */
 @media (max-width: 1199px) {
   .box {
-    /* 16:10, no viewport cap. */
-    min-height: max(480px, calc((100vw - 2 * var(--nk-gutter)) * 0.625));
-  }
-  .copy {
-    width: 54%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
-/* ── Touch: the audience links get a finger-sized target ───────────── */
-@media (max-width: 899px) {
-  .audience {
-    min-height: 44px;
-  }
-  .audiences {
-    gap: 0 24px;
-  }
-}
-
-/* ── Phone: picture at the top, text below it ─────────────────────── */
+/* ── Phone: plate on top, text below ──────────────────────────────── */
 @media (max-width: 767px) {
   .hero {
     padding-top: 16px;
   }
   .box {
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    align-items: stretch;
+  }
+  .plate {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    border-left: 0;
+    border-bottom: 1px solid var(--nk-hair);
   }
   .copy {
-    /* The padding is the picture's room: the plate places the picture over
-       the first line of copy (InterferenceField's pictureRoom), so this is
-       what gives it its height and keeps it clear of the eyebrow. */
-    padding: clamp(240px, 80vw, 440px) 22px 28px;
-    margin-left: 0;
-    width: 100%;
-    gap: 12px;
+    padding: 28px 22px 32px;
+    gap: 14px;
   }
   .actions {
     align-self: stretch;
     flex-direction: column;
+    align-items: stretch;
   }
-  .primary,
-  .secondary {
+  .primary {
     text-align: center;
+  }
+  .workLink {
+    justify-content: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .primary,
-  .secondary {
+  .primary {
     transition: none;
   }
-  .primary:hover,
-  .secondary:hover {
+  .primary:hover {
     transform: none;
   }
 }
