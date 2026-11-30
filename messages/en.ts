@@ -541,7 +541,7 @@ const en: Record<string, string> = {
   "meta.impressum.title": "Imprint · nokta",
   "meta.impressum.desc": "Imprint of nokta, design studio from NRW: provider identification under § 5 DDG.",
   "impressum.heading": "Imprint",
-  "impressum.basis": "Information pursuant to § 5 DDG and § 18(2) MStV",
+  "impressum.basis": "Information pursuant to § 5 DDG",
   "impressum.country": "Germany",
   "impressum.contact.label": "Contact",
   "impressum.contact.email": "Email:",

@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getLocale, getT } from "@/lib/i18n";
 import { socialMetadata } from "@/lib/socialMeta";
 
-/* /impressum: copy from messages (impressum.*), German fallback per key.
-   Names, address and e-mail stay as they are in every language. Outside
+/* /impressum: only what § 5 DDG asks for: name, an address for service,
+   and a fast electronic way to reach the studio (the e-mail). Kept as
+   short as the law allows, on Kaan's instruction of 30.11.2026.
+
+   Left out on purpose: the contact-form line (the e-mail is the fast
+   contact), "Verantwortlich nach § 18 Abs. 2 MStV" (applies to
+   journalistic-editorial offers, which this site is not), and the
+   consumer-dispute line (§ 36 VSBG asks it only of businesses with more
+   than ten employees). The old keys stay in messages/, unused.
+
+   Copy from messages (impressum.*), German fallback per key. Outside
    German a note says the German version is binding (legal.binding). */
 
 const PATH = "/impressum";
@@ -25,8 +33,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ImpressumPage() {
   const t = await getT();
   const locale = await getLocale();
-  // Japanese runs text and links together without spaces.
-  const sp = locale === "ja" ? "" : " ";
   return (
     <main className="wa-page">
       <h1>{t("impressum.heading")}</h1>
@@ -46,26 +52,10 @@ export default async function ImpressumPage() {
       </p>
 
       <p>
-        <strong>{t("impressum.contact.label")}</strong>
-        <br />
-        {t("impressum.contact.email")}{sp}
+        {t("impressum.contact.email")}
+        {/* Japanese runs label and address together without a space. */}
+        {locale === "ja" ? "" : " "}
         <a href="mailto:hallo@nokta-studio.de">hallo@nokta-studio.de</a>
-        <br />
-        {t("impressum.contact.form.before")}{sp}
-        <Link href="/kontakt">{t("impressum.contact.form.link")}</Link>
-        {t("impressum.contact.form.after")}
-      </p>
-
-      <p>
-        <strong>{t("impressum.responsible.label")}</strong>
-        <br />
-        {t("impressum.responsible.text")}
-      </p>
-
-      <p>
-        <strong>{t("impressum.dispute.label")}</strong>
-        <br />
-        {t("impressum.dispute.text")}
       </p>
     </main>
   );

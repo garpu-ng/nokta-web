@@ -529,7 +529,7 @@ const tr: Record<string, string> = {
   "meta.impressum.title": "Künye · nokta",
   "meta.impressum.desc": "NRW’den tasarım stüdyosu nokta’nın künyesi: § 5 DDG uyarınca hizmet sağlayıcı bilgileri.",
   "impressum.heading": "Künye",
-  "impressum.basis": "§ 5 DDG ve § 18 (2) MStV uyarınca bilgiler",
+  "impressum.basis": "§ 5 DDG uyarınca bilgiler",
   "impressum.country": "Almanya",
   "impressum.contact.label": "İletişim",
   "impressum.contact.email": "E-posta:",

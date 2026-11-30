@@ -556,7 +556,7 @@ const de: Record<string, string> = {
   "meta.impressum.title": "Impressum · nokta",
   "meta.impressum.desc": "Impressum von nokta, Designstudio aus NRW: Anbieterkennzeichnung nach § 5 DDG.",
   "impressum.heading": "Impressum",
-  "impressum.basis": "Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV",
+  "impressum.basis": "Angaben gemäß § 5 DDG",
   "impressum.country": "Deutschland",
   "impressum.contact.label": "Kontakt",
   "impressum.contact.email": "E-Mail:",
