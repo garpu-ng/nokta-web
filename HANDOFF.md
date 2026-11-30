@@ -217,8 +217,8 @@ Changes from the design and accessibility audit, merged together:
 - **Type and contrast:** body 16px, nothing under 13px, focus ring is
   `--nk-focus` (paper on ink, ink on paper), control borders use
   `--nk-control`, small red buttons use `--accent-on-paper`.
-- Still open: locale URLs + hreflang, Stripe links, and `og.services` exists
-  only in `messages/de.ts`.
+- Still open: locale URLs + hreflang, Stripe links. (`og.services` is in all
+  four locales since 2026-11-30.)
 
 ---
 
@@ -270,9 +270,9 @@ Changes from the design and accessibility audit, merged together:
       Deepening `--accent` to `#ae3232` fixes all three at once and is a
       one-token change, but it alters the studio red on its largest surface —
       a design decision, deliberately left open.
-- [ ] **~1 MB of orphaned assets** under `public/prozess/` (the route is a
-      redirect), plus byte-identical duplicates: `01.jpg` == `thumb.jpg` in
-      beatbuilding, sanktgores and ipehouse.
+- [x] **Orphaned `public/prozess/`** removed 2026-11-30 (the route is a
+      redirect). Still open: byte-identical duplicates `01.jpg` == `thumb.jpg`
+      in beatbuilding, sanktgores and ipehouse (both paths are referenced).
 - [ ] **OG display font** — generated cards render in `next/og`'s default face,
       not Syne (would need shipping woff binaries).
 - [ ] **The academic slot** — when the floor plans / isometrics / collages are

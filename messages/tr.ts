@@ -380,6 +380,7 @@ const tr: Record<string, string> = {
 
   // ── Alt bilgi ─────────────────────────────────────────────────────
   "footer.tag1": "NRW’den tasarım stüdyosu.",
+  "og.services": "NRW’den mimari görselleştirme, editoryal ve baskı",
   // The studio's line. One string, three places: the footer, the
   // generated social card, and the homepage plate it is knocked into.
   "studio.motto": "Noktadan çizgiye, çizgiden forma.",

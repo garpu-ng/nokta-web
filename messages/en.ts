@@ -391,6 +391,7 @@ const en: Record<string, string> = {
   // (components/Footer.tsx); the motto is also the root social card caption
   // (app/opengraph-image.tsx, lowercased).
   "footer.tag1": "Design studio from NRW.",
+  "og.services": "Architectural visualisation, editorial and print from NRW",
   // The studio's line. One string, three places: the footer, the
   // generated social card, and the homepage plate it is knocked into.
   "studio.motto": "From the dot by way of the line to the form.",
